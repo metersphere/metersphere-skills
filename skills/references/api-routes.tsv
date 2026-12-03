@@ -1,0 +1,1053 @@
+module	method	path	summary	handler	input
+api-test	POST	/api/case/add	接口测试-接口管理-接口用例-新增	ApiTestCaseController#add	@Validated @RequestBody ApiTestCaseAddRequest request
+api-test	POST	/api/case/ai/batch/save	接口管理-接口用例-批量保存AI用例	ApiTestCaseAIController#batchSave	@Validated @RequestBody ApiCaseAiTransformDTO request
+api-test	POST	/api/case/ai/chat	聊天	ApiTestCaseAIController#chat	@Validated @RequestBody ApiTestCaseAIRequest request
+api-test	GET	/api/case/ai/get/config	接口管理-接口用例-获取用户AI提示词配置	ApiTestCaseAIController#getUserPrompt	-
+api-test	POST	/api/case/ai/save/config	接口管理-接口用例-保存用户AI提示词配置	ApiTestCaseAIController#saveUserPrompt	@RequestBody ApiCaseAIConfigDTO promptDTO
+api-test	POST	/api/case/ai/transform	接口管理-接口用例-单条AI数据生成用例对象	ApiTestCaseAIController#transformToDTO	@Validated @RequestBody ApiCaseAiTransformDTO request
+api-test	GET	/api/case/api-change/clear/{id}	清除接口参数变更标识	ApiTestCaseController#clearApiChange	@PathVariable String id
+api-test	GET	/api/case/api-change/ignore/{id}	忽略接口变更提示	ApiTestCaseController#ignoreApiChange	@PathVariable String id, @RequestParam(name = "ignore") boolean ignore
+api-test	POST	/api/case/api-change/sync	获取同步后的用例详情	ApiTestCaseController#syncApiChange	@Validated @RequestBody ApiCaseSyncRequest request
+api-test	GET	/api/case/api/compare/{id}	与接口定义对比	ApiTestCaseController#getApiCompareData	@PathVariable String id
+api-test	POST	/api/case/batch/api-change/sync	接口测试-接口管理-接口用例-批量编辑	ApiTestCaseController#batchSyncApiChange	@Validated @RequestBody ApiCaseBatchSyncRequest request
+api-test	POST	/api/case/batch/delete	接口测试-接口管理-接口用例-批量删除	ApiTestCaseController#deleteBatchByParam	@RequestBody ApiTestCaseBatchRequest request
+api-test	POST	/api/case/batch/delete-to-gc	接口测试-接口管理-接口用例-批量移动到回收站	ApiTestCaseController#deleteToGcByParam	@RequestBody ApiTestCaseBatchRequest request
+api-test	POST	/api/case/batch/edit	接口测试-接口管理-接口用例-批量编辑	ApiTestCaseController#batchUpdate	@Validated @RequestBody ApiCaseBatchEditRequest request
+api-test	POST	/api/case/batch/recover	接口测试-接口管理-接口用例-批量恢复	ApiTestCaseController#batchRecover	@Validated @RequestBody ApiTestCaseBatchRequest request
+api-test	POST	/api/case/batch/run	批量执行	ApiTestCaseController#batchRun	@Validated @RequestBody ApiTestCaseBatchRunRequest request
+api-test	POST	/api/case/debug	用例调试	ApiTestCaseController#debug	@Validated @RequestBody ApiCaseRunRequest request
+api-test	GET	/api/case/delete-to-gc/{id}	接口测试-接口管理-接口用例-移动到回收站	ApiTestCaseController#deleteToGc	@PathVariable String id
+api-test	GET	/api/case/delete/{id}	接口测试-接口管理-接口用例-删除	ApiTestCaseController#delete	@PathVariable String id
+api-test	POST	/api/case/edit/pos	接口测试-接口管理-接口用例-拖拽排序	ApiTestCaseController#editPos	@Validated @RequestBody PosRequest request
+api-test	POST	/api/case/execute/page	接口测试-接口管理-接口用例-获取执行历史	ApiTestCaseController#getExecuteList	@Validated @RequestBody ExecutePageRequest request
+api-test	POST	/api/case/file/copy	接口测试-接口管理-复制用例时，复制文件	ApiTestCaseController#copyFile	@Validated @RequestBody ApiFileCopyRequest request
+api-test	GET	/api/case/follow/{id}	接口测试-接口管理-接口用例-关注	ApiTestCaseController#follow	@PathVariable String id
+api-test	GET	/api/case/get-detail/{id}	接口测试-接口管理-接口用例-获取详情	ApiTestCaseController#get	@PathVariable String id
+api-test	POST	/api/case/get-reference	接口测试-接口管理-接口用例-引用关系	ApiTestCaseController#getReference	@Validated @RequestBody ReferenceRequest request
+api-test	POST	/api/case/operation-history/page	接口测试-接口管理-接口用例-接口变更历史	ApiTestCaseController#operationHistoryList	@Validated @RequestBody OperationHistoryRequest request
+api-test	POST	/api/case/page	接口测试-接口管理-接口用例-分页查询	ApiTestCaseController#page	@Validated @RequestBody ApiTestCasePageRequest request
+api-test	GET	/api/case/recover/{id}	接口测试-接口管理-接口用例-恢复	ApiTestCaseController#recover	@PathVariable String id
+api-test	POST	/api/case/run	用例执行，传请求详情执行	ApiTestCaseController#run	@Validated @RequestBody ApiCaseRunRequest request
+api-test	GET	/api/case/run/{id}	用例执行, 传ID执行	ApiTestCaseController#run	@PathVariable String id, @Schema(description = "报告ID，传了可以实时获取结果，不传则不支持实时获取") @RequestParam(required = false) String reportId
+api-test	POST	/api/case/statistics	接口测试-接口管理-接口用例-统计	ApiTestCaseController#calculate	@RequestBody List<String> ids
+api-test	POST	/api/case/transfer	接口测试-接口管理-接口用例-附件-文件转存	ApiTestCaseController#transfer	@Validated @RequestBody ApiTransferRequest request
+api-test	GET	/api/case/transfer/options/{projectId}	接口测试-接口管理-接口用例-附件-转存目录下拉框	ApiTestCaseController#options	@PathVariable String projectId
+api-test	POST	/api/case/trash/page	接口测试-接口管理-接口用例-回收站-分页查询	ApiTestCaseController#pageTrash	@Validated @RequestBody ApiTestCasePageRequest request
+api-test	GET	/api/case/unfollow/{id}	接口测试-接口管理-接口用例-取消关注	ApiTestCaseController#unfollow	@PathVariable String id
+api-test	POST	/api/case/update	接口测试-接口管理-接口用例-更新	ApiTestCaseController#update	@Validated @RequestBody ApiTestCaseUpdateRequest request
+api-test	GET	/api/case/update-priority/{id}/{priority}	接口测试-接口管理-接口用例-更新等级	ApiTestCaseController#updatePriority	@PathVariable String id, @PathVariable String priority
+api-test	GET	/api/case/update-status/{id}/{status}	接口测试-接口管理-接口用例-更新状态	ApiTestCaseController#updateStatus	@PathVariable String id, @PathVariable String status
+api-test	POST	/api/case/upload/temp/file	上传接口调试所需的文件资源，并返回文件ID	ApiTestCaseController#uploadTempFile	@RequestParam("file") MultipartFile file
+api-test	POST	/api/debug/add	创建接口调试	ApiDebugController#add	@Validated @RequestBody ApiDebugAddRequest request
+api-test	POST	/api/debug/debug	运行接口调试	ApiDebugController#debug	@Validated @RequestBody ApiDebugRunRequest request
+api-test	GET	/api/debug/delete/{id}	删除接口调试	ApiDebugController#delete	@PathVariable String id
+api-test	POST	/api/debug/edit/pos	接口调试-拖拽排序	ApiDebugController#editPos	@Validated @RequestBody ApiEditPosRequest request
+api-test	POST	/api/debug/file/copy	接口测试-接口调试-另存时, 复制文件	ApiDebugController#copyFile	@Validated @RequestBody ApiFileCopyRequest request
+api-test	GET	/api/debug/get/{id}	获取接口调试详情	ApiDebugController#get	@PathVariable String id
+api-test	POST	/api/debug/import-curl	接口测试-接口调试-导入curl	ApiDebugController#importCurl	@RequestBody ApiImportCurlRequest request
+api-test	GET	/api/debug/list/{protocol}	获取接口调试列表	ApiDebugController#list	@PathVariable String protocol
+api-test	POST	/api/debug/module/add	接口测试-接口调试-模块-添加模块	ApiDebugModuleController#add	@RequestBody @Validated ModuleCreateRequest request
+api-test	POST	/api/debug/module/count	接口测试-接口调试-模块-统计模块数量	ApiDebugModuleController#moduleCount	@Validated @RequestBody ApiDebugRequest request
+api-test	GET	/api/debug/module/delete/{deleteId}	接口测试-接口调试-模块-删除模块	ApiDebugModuleController#deleteNode	@PathVariable String deleteId
+api-test	POST	/api/debug/module/move	接口测试-接口调试-模块-移动模块	ApiDebugModuleController#moveNode	@Validated @RequestBody NodeMoveRequest request
+api-test	GET	/api/debug/module/tree	接口测试-接口调试-模块-查找模块	ApiDebugModuleController#getTree	-
+api-test	POST	/api/debug/module/update	接口测试-接口调试-模块-修改模块	ApiDebugModuleController#update	@RequestBody @Validated ModuleUpdateRequest request
+api-test	POST	/api/debug/transfer	接口测试-接口调试-附件-文件转存	ApiDebugController#transfer	@Validated @RequestBody ApiTransferRequest request
+api-test	GET	/api/debug/transfer/options/{projectId}	接口测试-接口调试-附件-转存目录下拉框	ApiDebugController#options	@PathVariable String projectId
+api-test	POST	/api/debug/update	更新接口调试	ApiDebugController#update	@Validated @RequestBody ApiDebugUpdateRequest request
+api-test	POST	/api/debug/upload/temp/file	上传接口调试所需的文件资源，并返回文件ID	ApiDebugController#uploadTempFile	@RequestParam("file") MultipartFile file
+api-test	POST	/api/definition/add	接口测试-接口管理-添加接口定义	ApiDefinitionController#add	@Validated @RequestBody ApiDefinitionAddRequest request
+api-test	POST	/api/definition/batch-move	接口测试-接口管理-批量移动接口定义	ApiDefinitionController#batchMove	@Validated @RequestBody ApiDefinitionBatchMoveRequest request
+api-test	POST	/api/definition/batch-recover	接口测试-接口管理-批量从回收站恢复接口定义	ApiDefinitionController#batchRecover	@Validated @RequestBody ApiDefinitionBatchRequest request
+api-test	POST	/api/definition/batch-update	接口测试-接口管理-批量更新接口定义	ApiDefinitionController#batchUpdate	@Validated @RequestBody ApiDefinitionBatchUpdateRequest request
+api-test	POST	/api/definition/batch/delete	接口测试-接口管理-批量从回收站删除接口定义	ApiDefinitionController#batchDelete	@Validated @RequestBody ApiDefinitionBatchRequest request
+api-test	POST	/api/definition/batch/delete-to-gc	接口测试-接口管理-批量删除接口定义到回收站	ApiDefinitionController#batchDeleteToGc	@Validated @RequestBody ApiDefinitionBatchDeleteRequest request
+api-test	POST	/api/definition/copy	接口测试-接口管理-复制接口定义	ApiDefinitionController#copy	@Validated @RequestBody ApiDefinitionCopyRequest request
+api-test	POST	/api/definition/debug	接口调试	ApiDefinitionController#debug	@Validated @RequestBody ApiDefinitionRunRequest request
+api-test	GET	/api/definition/delete-to-gc/{id}	接口测试-接口管理-删除接口定义到回收站	ApiDefinitionController#deleteToGc	@PathVariable String id, @RequestParam(required = false) boolean deleteAllVersion
+api-test	GET	/api/definition/delete/{id}	接口测试-接口管理-删除回收站接口定义	ApiDefinitionController#delete	@PathVariable String id
+api-test	POST	/api/definition/doc	接口测试-接口管理-接口文档列表	ApiDefinitionController#getDocInfo	@Validated @RequestBody ApiDefinitionDocRequest request
+api-test	GET	/api/definition/download/file/{projectId}/{fileId}	接口测试-接口管理-下载文件	ApiDefinitionController#downloadImgById	@PathVariable String projectId, @PathVariable String fileId, HttpServletResponse httpServletResponse
+api-test	POST	/api/definition/edit/pos	接口测试-接口管理-接口-拖拽排序	ApiDefinitionController#editPos	@Validated @RequestBody ApiEditPosRequest request
+api-test	POST	/api/definition/export/{type}	接口测试-接口管理-导出接口定义	ApiDefinitionController#export	@RequestBody ApiDefinitionBatchExportRequest request, @PathVariable String type
+api-test	POST	/api/definition/file/copy	接口测试-接口管理-复制接口时，复制文件	ApiDefinitionController#copyFile	@Validated @RequestBody ApiFileCopyRequest request
+api-test	GET	/api/definition/follow/{id}	接口测试-接口管理-关注/取消关注用例	ApiDefinitionController#follow	@PathVariable String id
+api-test	GET	/api/definition/get-detail/{id}	接口测试-接口管理-获取接口详情	ApiDefinitionController#get	@PathVariable String id
+api-test	POST	/api/definition/get-reference	接口测试-接口管理-引用关系	ApiDefinitionController#getReference	@Validated @RequestBody ReferenceRequest request
+api-test	POST	/api/definition/import	接口测试-接口管理-导入接口定义	ApiDefinitionController#testCaseImport	@RequestPart(value = "file", required = false) MultipartFile file, @RequestPart("request") ImportRequest request
+api-test	POST	/api/definition/json-schema/auto-generate	接口测试-接口管理-接口-json-schema-自动生成测试数据	ApiDefinitionController#jsonSchemaAutoGenerate	@RequestBody JsonSchemaItem jsonSchemaItem
+api-test	POST	/api/definition/json-schema/preview	接口测试-接口管理-接口-json-schema-预览	ApiDefinitionController#preview	@RequestBody JsonSchemaItem jsonSchemaItem
+api-test	POST	/api/definition/mock/add	接口测试-接口管理-添加 Mock	ApiDefinitionMockController#add	@Validated @RequestBody ApiDefinitionMockAddRequest request
+api-test	POST	/api/definition/mock/batch/delete	接口测试-接口管理-mock-批量删除	ApiDefinitionMockController#deleteBatchByParam	@RequestBody ApiTestCaseBatchRequest request
+api-test	POST	/api/definition/mock/batch/edit	接口测试-接口管理-mock-批量编辑	ApiDefinitionMockController#batchUpdate	@Validated @RequestBody ApiMockBatchEditRequest request
+api-test	POST	/api/definition/mock/copy	接口测试-接口管理-复制 Mock	ApiDefinitionMockController#copy	@Validated @RequestBody ApiDefinitionMockRequest request
+api-test	POST	/api/definition/mock/delete	接口测试-接口管理-删除 Mock	ApiDefinitionMockController#delete	@Validated @RequestBody ApiDefinitionMockRequest request
+api-test	POST	/api/definition/mock/detail	接口测试-接口管理-获取 Mock 详情	ApiDefinitionMockController#detail	@Validated @RequestBody ApiDefinitionMockRequest request
+api-test	GET	/api/definition/mock/enable/{id}	接口测试-接口管理-更新 Mock-更新状态	ApiDefinitionMockController#updateEnable	@PathVariable String id
+api-test	GET	/api/definition/mock/get-url/{id}	接口测试-接口管理-获取 Mock URL	ApiDefinitionMockController#getMockUrl	@PathVariable String id
+api-test	POST	/api/definition/mock/operation-history/page	接口测试-接口管理-mock-变更历史	ApiDefinitionMockController#operationHistoryList	@Validated @RequestBody OperationHistoryRequest request
+api-test	POST	/api/definition/mock/page	接口测试-接口管理-接口 Mock	ApiDefinitionMockController#getPage	@Validated @RequestBody ApiDefinitionMockPageRequest request
+api-test	POST	/api/definition/mock/transfer	接口测试-接口管理-接口-附件-文件转存	ApiDefinitionMockController#transfer	@Validated @RequestBody ApiTransferRequest request
+api-test	GET	/api/definition/mock/transfer/options/{projectId}	接口测试-接口管理-接口-附件-转存目录下拉框	ApiDefinitionMockController#options	@PathVariable String projectId
+api-test	POST	/api/definition/mock/update	接口测试-接口管理-更新 Mock	ApiDefinitionMockController#update	@Validated @RequestBody ApiDefinitionMockUpdateRequest request
+api-test	POST	/api/definition/mock/upload/temp/file	上传接口 Mock 所需的文件资源，并返回文件ID	ApiDefinitionMockController#uploadTempFile	@RequestParam("file") MultipartFile file
+api-test	POST	/api/definition/module/add	接口测试-接口管理-模块-添加模块	ApiDefinitionModuleController#add	@RequestBody @Validated ModuleCreateRequest request
+api-test	POST	/api/definition/module/count	接口测试-接口管理-模块-统计模块数量	ApiDefinitionModuleController#moduleCount	@Validated @RequestBody ApiModuleRequest request
+api-test	GET	/api/definition/module/delete/{id}	接口测试-接口管理-模块-删除模块	ApiDefinitionModuleController#deleteNode	@PathVariable String id
+api-test	POST	/api/definition/module/env/tree	获取环境中的接口树和选中的模块	ApiDefinitionModuleController#envTree	@RequestBody @Validated EnvApiModuleRequest request
+api-test	POST	/api/definition/module/move	接口测试-接口管理-模块-移动模块	ApiDefinitionModuleController#moveNode	@Validated @RequestBody NodeMoveRequest request
+api-test	POST	/api/definition/module/only/tree	接口测试-接口管理-模块-不包含请求数据的模块树	ApiDefinitionModuleController#getTree	@RequestBody @Validated ApiModuleRequest request
+api-test	POST	/api/definition/module/trash/count	接口测试-接口管理-模块-统计回收站模块数量	ApiDefinitionModuleController#moduleCountTrash	@Validated @RequestBody ApiModuleRequest request
+api-test	POST	/api/definition/module/trash/tree	接口测试-接口管理-模块-查找模块	ApiDefinitionModuleController#getTrashTree	@RequestBody @Validated ApiModuleRequest request
+api-test	POST	/api/definition/module/tree	接口测试-接口管理-模块-查找模块	ApiDefinitionModuleController#getTreeAndRequest	@RequestBody @Validated ApiModuleRequest request
+api-test	POST	/api/definition/module/update	接口测试-接口管理-模块-修改模块	ApiDefinitionModuleController#update	@RequestBody @Validated ModuleUpdateRequest request
+api-test	POST	/api/definition/operation-history	接口测试-接口管理-接口变更历史	ApiDefinitionController#operationHistoryList	@Validated @RequestBody OperationHistoryRequest request
+api-test	POST	/api/definition/operation-history/recover	接口测试-接口管理-接口变更历史恢复	ApiDefinitionController#operationHistoryRecover	@Validated @RequestBody OperationHistoryVersionRequest request
+api-test	POST	/api/definition/operation-history/save	接口测试-接口管理-另存变更历史为指定版本	ApiDefinitionController#saveOperationHistory	@Validated @RequestBody OperationHistoryVersionRequest request
+api-test	POST	/api/definition/page	接口测试-接口管理-接口列表(deleted 状态为 1 时为回收站数据)	ApiDefinitionController#getPage	@Validated @RequestBody ApiDefinitionPageRequest request
+api-test	POST	/api/definition/page-doc	接口测试-接口管理-接口文档列表	ApiDefinitionController#getDocPage	@Validated @RequestBody ApiDefinitionPageRequest request
+api-test	GET	/api/definition/rage/{projectId}	接口测试-接口管理-接口列表(deleted 状态为 1 时为回收站数据)	ApiDefinitionController#rage	@PathVariable String projectId
+api-test	POST	/api/definition/recover	接口测试-接口管理-恢复回收站接口定义	ApiDefinitionController#recover	@Validated @RequestBody ApiDefinitionDeleteRequest request
+api-test	POST	/api/definition/schedule/add	接口测试-接口管理-定时同步-创建	ApiDefinitionScheduleController#createSchedule	@RequestBody @Validated({Created.class}) ApiScheduleRequest request
+api-test	GET	/api/definition/schedule/delete/{id}	接口测试-接口管理-定时同步-删除	ApiDefinitionScheduleController#deleteSchedule	@PathVariable String id
+api-test	GET	/api/definition/schedule/get/{id}	接口测试-接口管理-定时同步-查询	ApiDefinitionScheduleController#getResourceId	@PathVariable String id
+api-test	GET	/api/definition/schedule/switch/{id}	接口测试-接口管理-定时同步-开启/关闭	ApiDefinitionScheduleController#updateScheduleEnable	@PathVariable String id
+api-test	POST	/api/definition/schedule/update	接口测试-接口管理-定时同步-更新	ApiDefinitionScheduleController#updateSchedule	@RequestBody @Validated({Updated.class}) ApiScheduleRequest request
+api-test	GET	/api/definition/stop/{taskId}	接口测试-接口管理-导出-停止导出	ApiDefinitionController#caseStopExport	@PathVariable String taskId
+api-test	POST	/api/definition/transfer	接口测试-接口管理-接口-附件-文件转存	ApiDefinitionController#transfer	@Validated @RequestBody ApiTransferRequest request
+api-test	GET	/api/definition/transfer/options/{projectId}	接口测试-接口管理-接口-附件-转存目录下拉框	ApiDefinitionController#options	@PathVariable String projectId
+api-test	POST	/api/definition/update	接口测试-接口管理-更新接口定义	ApiDefinitionController#update	@Validated @RequestBody ApiDefinitionUpdateRequest request
+api-test	POST	/api/definition/upload/temp/file	上传接口定义所需的文件资源，并返回文件ID	ApiDefinitionController#uploadTempFile	@RequestParam("file") MultipartFile file
+api-test	GET	/api/definition/version/{id}	接口测试-接口管理-版本信息(接口是否存在多版本)	ApiDefinitionController#getApiDefinitionVersion	@PathVariable @NotBlank(message = "{api_definition.id.not_blank}") String id
+api-test	POST	/api/doc/share/add	接口测试-定义-新增分享	ApiDocShareController#add	@Validated({Created.class}) @RequestBody ApiDocShareEditRequest request
+api-test	POST	/api/doc/share/check	接口测试-定义-校验分享密码	ApiDocShareController#delete	@Validated @RequestBody ApiDocShareCheckRequest request
+api-test	GET	/api/doc/share/delete/{id}	接口测试-定义-删除分享	ApiDocShareController#delete	@PathVariable String id
+api-test	GET	/api/doc/share/detail/{id}	接口测试-定义-分享-查看链接	ApiDocShareController#detail	@PathVariable String id
+api-test	GET	/api/doc/share/download/file/{projectId}/{fileId}	接口测试-定义-分享-导出-下载文件	ApiDocShareController#downloadImgById	@PathVariable String projectId, @PathVariable String fileId, HttpServletResponse httpServletResponse
+api-test	POST	/api/doc/share/export/{type}	接口测试-定义-分享-导出	ApiDocShareController#export	@RequestBody ApiDocShareExportRequest request, @PathVariable String type
+api-test	POST	/api/doc/share/get-detail	接口测试-接口管理-获取接口详情	ApiDocShareController#get	@Validated @RequestBody ApiDocShareDetailRequest request
+api-test	POST	/api/doc/share/module/count	接口测试-定义-分享-模块树数量	ApiDocShareController#getShareDocTreeCount	@Validated @RequestBody ApiDocShareModuleRequest request
+api-test	POST	/api/doc/share/module/tree	接口测试-定义-分享-模块树	ApiDocShareController#getShareDocTree	@Validated @RequestBody ApiDocShareModuleRequest request
+api-test	POST	/api/doc/share/page	接口测试-定义-分页获取分享列表	ApiDocShareController#page	@Validated @RequestBody ApiDocSharePageRequest request
+api-test	GET	/api/doc/share/plugin/script/{id}/{orgId}	获取定义的插件脚本	ApiDocShareController#getApiProtocolScript	@PathVariable String id, @PathVariable String orgId
+api-test	GET	/api/doc/share/stop/{taskId}	接口测试-定义-分享-导出-停止导出	ApiDocShareController#caseStopExport	@PathVariable String taskId
+api-test	POST	/api/doc/share/update	接口测试-定义-更新分享	ApiDocShareController#update	@Validated({Updated.class}) @RequestBody ApiDocShareEditRequest request
+api-test	GET	/api/execute/resource/file/{fileId}	下载执行所需的文件	ApiExecuteResourceController#downloadFile	@RequestHeader(value = ApiExecuteTaskTokenService.TASK_TOKEN_HEADER, required = false) String taskToken, @PathVariable(value = "fileId") String fileId, HttpServletResponse response
+api-test	POST	/api/execute/resource/script	获取执行脚本	ApiExecuteResourceController#getScript	@RequestBody GetRunScriptRequest request
+api-test	POST	/api/report/case/batch-export	接口测试-用例报告-批量导出日志	ApiReportController#batchExportLog	@Validated @RequestBody ApiReportBatchRequest request
+api-test	POST	/api/report/case/batch-param	接口测试-接口报告-获取用例报告批量参数	ApiReportController#batchParam	@Validated @RequestBody ApiReportBatchRequest request
+api-test	POST	/api/report/case/batch/delete	接口测试-接口报告-用例报告批量删除	ApiReportController#batchDelete	@Validated @RequestBody ApiReportBatchRequest request
+api-test	GET	/api/report/case/delete/{id}	接口测试-接口报告-用例报告删除	ApiReportController#delete	@PathVariable String id
+api-test	POST	/api/report/case/export/{reportId}	接口测试-用例报告-导出日志	ApiReportController#exportLog	@PathVariable String reportId
+api-test	GET	/api/report/case/get/detail/{reportId}/{stepId}	接口测试-接口报告-报告详情获取	ApiReportController#getDetail	@PathVariable String reportId, @PathVariable String stepId
+api-test	GET	/api/report/case/get/{id}	接口测试-接口报告-报告获取	ApiReportController#get	@PathVariable String id
+api-test	POST	/api/report/case/page	接口测试-接口报告-用例()	ApiReportController#getPage	@Validated @RequestBody ApiReportPageRequest request
+api-test	POST	/api/report/case/rename/{id}	接口测试-接口报告-用例报告重命名	ApiReportController#rename	@PathVariable String id, @RequestBody Object name
+api-test	GET	/api/report/case/share/detail/{shareId}/{reportId}/{stepId}		ApiReportController#selectReportContent	@PathVariable String shareId, @PathVariable String reportId, @PathVariable String stepId
+api-test	GET	/api/report/case/share/{shareId}/{reportId}	接口测试-接口报告-分享报告获取	ApiReportController#get	@PathVariable String shareId, @PathVariable String reportId
+api-test	GET	/api/report/case/task-report/{id}	系统-任务中心-接口用例执行任务详情-查看	ApiReportController#viewCaseItemReport	@PathVariable String id
+api-test	POST	/api/report/scenario/batch-export	接口测试-场景报告-导出日志	ApiScenarioReportController#batchExportLog	@Validated @RequestBody ApiReportBatchRequest request
+api-test	POST	/api/report/scenario/batch-param	接口测试-接口报告-获取场景报告批量参数	ApiScenarioReportController#batchParam	@Validated @RequestBody ApiReportBatchRequest request
+api-test	POST	/api/report/scenario/batch/delete	接口测试-接口报告-场景报告批量删除	ApiScenarioReportController#batchDelete	@Validated @RequestBody ApiReportBatchRequest request
+api-test	GET	/api/report/scenario/delete/{id}	接口测试-接口报告-场景报告删除	ApiScenarioReportController#delete	@PathVariable String id
+api-test	POST	/api/report/scenario/export/{reportId}	接口测试-场景报告-导出日志	ApiScenarioReportController#exportLog	@PathVariable String reportId
+api-test	GET	/api/report/scenario/get/detail/{reportId}/{stepId}	接口测试-接口报告-报告详情获取	ApiScenarioReportController#getDetail	@PathVariable String reportId, @PathVariable String stepId
+api-test	GET	/api/report/scenario/get/{id}	接口测试-接口报告-报告获取	ApiScenarioReportController#get	@PathVariable String id
+api-test	POST	/api/report/scenario/page	接口测试-接口报告-场景()	ApiScenarioReportController#getPage	@Validated @RequestBody ApiReportPageRequest request
+api-test	POST	/api/report/scenario/rename/{id}	接口测试-接口报告-场景报告重命名	ApiScenarioReportController#rename	@PathVariable String id, @RequestBody Object name
+api-test	GET	/api/report/scenario/share/detail/{shareId}/{reportId}/{stepId}		ApiScenarioReportController#selectReportContent	@PathVariable String shareId, @PathVariable String reportId, @PathVariable String stepId
+api-test	GET	/api/report/scenario/share/{shareId}/{reportId}	接口测试-接口报告-分享报告获取	ApiScenarioReportController#get	@PathVariable String shareId, @PathVariable String reportId
+api-test	GET	/api/report/scenario/task-report/{reportId}/{stepId}	系统-任务中心-场景用例执行任务详情-查看(步骤结果)	ApiScenarioReportController#getScenarioReportDetail	@PathVariable String reportId, @PathVariable String stepId
+api-test	GET	/api/report/scenario/task-step/{id}	系统-任务中心-场景用例执行任务详情-查看(任务步骤)	ApiScenarioReportController#viewScenarioItemReport	@PathVariable String id
+api-test	POST	/api/report/share/gen	接口测试-接口报告-生成分享链接	ApiReportShareController#generateShareInfo	@Validated(Created.class) @RequestBody ApiReportShareRequest request
+api-test	GET	/api/report/share/get-share-time/{id}	接口测试-接口报告-获取分享链接的有效时间	ApiReportShareController#getShareTime	@PathVariable String id
+api-test	GET	/api/report/share/get/{id}	接口测试-接口报告-获取分享链接	ApiReportShareController#get	@PathVariable String id
+api-test	POST	/api/scenario/add	接口测试-接口场景管理-创建场景	ApiScenarioController#add	@Validated @RequestBody ApiScenarioAddRequest request
+api-test	POST	/api/scenario/associate/all	接口场景管理-场景导入系统参数	ApiScenarioSelectAssociateController#getSelectDto	@Validated @RequestBody Map<String, ApiScenarioSelectAssociateDTO> requestMap
+api-test	POST	/api/scenario/association/page	接口测试-接口场景管理-场景引用关系列表	ApiScenarioController#getAssociationPage	@Validated @RequestBody ApiScenarioAssociationPageRequest request
+api-test	POST	/api/scenario/batch-operation/copy	接口测试-接口场景批量操作-场景列表操作-批量复制	ApiScenarioBatchOperationController#batchCopy	@Validated @RequestBody ApiScenarioBatchCopyMoveRequest request
+api-test	POST	/api/scenario/batch-operation/delete	接口测试-接口场景批量操作-场景列表操作-批量删除	ApiScenarioBatchOperationController#batchDelete	@Validated @RequestBody ApiScenarioBatchRequest request
+api-test	POST	/api/scenario/batch-operation/delete-gc	接口测试-接口场景批量操作-回收站列表-批量删除	ApiScenarioBatchOperationController#deleteFromGc	@Validated @RequestBody ApiScenarioBatchRequest request
+api-test	POST	/api/scenario/batch-operation/edit	接口测试-接口场景批量操作-批量编辑	ApiScenarioBatchOperationController#batchUpdate	@Validated @RequestBody ApiScenarioBatchEditRequest request
+api-test	POST	/api/scenario/batch-operation/move	接口测试-接口场景批量操作-场景列表操作-批量移动	ApiScenarioBatchOperationController#batchMove	@Validated @RequestBody ApiScenarioBatchCopyMoveRequest request
+api-test	POST	/api/scenario/batch-operation/recover-gc	接口测试-接口场景批量操作-回收站列表-批量恢复	ApiScenarioBatchOperationController#recoverFromGc	@Validated @RequestBody ApiScenarioBatchRequest request
+api-test	POST	/api/scenario/batch-operation/run	接口测试-接口场景批量操作-场景列表操作-批量执行	ApiScenarioBatchOperationController#batchRun	@Validated @RequestBody ApiScenarioBatchRunRequest request
+api-test	POST	/api/scenario/batch-operation/schedule-config	接口测试-接口场景管理-定时任务批量配置	ApiScenarioBatchOperationController#scheduleConfig	@Validated @RequestBody ApiScenarioBatchScheduleConfigRequest request
+api-test	POST	/api/scenario/debug	接口测试-接口场景管理-场景调试	ApiScenarioController#debug	@Validated @RequestBody ApiScenarioDebugRequest request
+api-test	GET	/api/scenario/delete-to-gc/{id}	接口测试-接口场景管理-删除场景到回收站	ApiScenarioController#deleteToGc	@PathVariable String id
+api-test	GET	/api/scenario/delete/{id}	接口测试-接口场景管理-删除场景	ApiScenarioController#delete	@PathVariable String id
+api-test	GET	/api/scenario/download/file/{projectId}/{fileId}	接口测试-接口场景管理-下载文件	ApiScenarioController#downloadImgById	@PathVariable String projectId, @PathVariable String fileId, HttpServletResponse httpServletResponse
+api-test	POST	/api/scenario/edit/pos	接口测试-接口场景管理-场景-拖拽排序	ApiScenarioController#editPos	@Validated @RequestBody PosRequest request
+api-test	POST	/api/scenario/execute/page	接口测试-接口场景管理-场景-获取执行历史	ApiScenarioController#getExecuteList	@Validated @RequestBody ExecutePageRequest request
+api-test	POST	/api/scenario/export/{type}	接口测试-接口场景管理-场景-导出场景	ApiScenarioController#export	@RequestBody ApiScenarioBatchExportRequest request, @PathVariable String type
+api-test	GET	/api/scenario/follow/{id}	接口测试-接口场景管理-关注/ 取消关注	ApiScenarioController#follow	@PathVariable String id
+api-test	POST	/api/scenario/get-reference	接口测试-接口场景管理-场景-引用关系	ApiScenarioController#getReference	@Validated @RequestBody ReferenceRequest request
+api-test	POST	/api/scenario/get/system-request	接口测试-接口场景管理-获取系统请求	ApiScenarioController#getSystemRequest	@Validated @RequestBody ApiScenarioSystemRequest request
+api-test	GET	/api/scenario/get/{scenarioId}	接口测试-接口场景管理-获取场景详情	ApiScenarioController#getApiScenarioDetailDTO	@PathVariable String scenarioId
+api-test	POST	/api/scenario/import	接口测试-接口场景管理-场景-导入场景	ApiScenarioController#testCaseImport	@RequestPart(value = "file", required = false) MultipartFile file, @RequestPart("request") ApiScenarioImportRequest request
+api-test	POST	/api/scenario/module/add	接口测试-接口场景-模块-添加模块	ApiScenarioModuleController#add	@RequestBody @Validated ModuleCreateRequest request
+api-test	POST	/api/scenario/module/count	接口测试-接口场景-模块-统计模块数量	ApiScenarioModuleController#moduleCount	@Validated @RequestBody ApiScenarioModuleRequest request
+api-test	GET	/api/scenario/module/delete/{id}	接口测试-接口场景-模块-删除模块	ApiScenarioModuleController#deleteNode	@PathVariable String id
+api-test	POST	/api/scenario/module/move	接口测试-接口场景-模块-移动模块	ApiScenarioModuleController#moveNode	@Validated @RequestBody NodeMoveRequest request
+api-test	POST	/api/scenario/module/trash/count	接口测试-接口场景-模块-统计回收站模块数量	ApiScenarioModuleController#moduleCountTrash	@Validated @RequestBody ApiScenarioModuleRequest request
+api-test	POST	/api/scenario/module/trash/tree	接口测试-接口场景-模块-查找模块	ApiScenarioModuleController#getTrashTree	@RequestBody @Validated ApiScenarioModuleRequest request
+api-test	POST	/api/scenario/module/tree	接口测试-接口场景-模块-查找模块	ApiScenarioModuleController#getTree	@RequestBody @Validated ApiScenarioModuleRequest request
+api-test	POST	/api/scenario/module/update	接口测试-接口场景-模块-修改模块	ApiScenarioModuleController#update	@RequestBody @Validated ModuleUpdateRequest request
+api-test	POST	/api/scenario/operation-history/page	接口测试-接口场景管理-场景-接口变更历史	ApiScenarioController#operationHistoryList	@Validated @RequestBody OperationHistoryRequest request
+api-test	POST	/api/scenario/page	接口测试-接口场景管理-场景列表(deleted 状态为 1 时为回收站数据)	ApiScenarioController#getPage	@Validated @RequestBody ApiScenarioPageRequest request
+api-test	GET	/api/scenario/recover/{id}	接口测试-接口场景管理-恢复场景	ApiScenarioController#recover	@PathVariable String id
+api-test	POST	/api/scenario/run	接口测试-接口场景管理-场景执行	ApiScenarioController#run	@Validated @RequestBody ApiScenarioDebugRequest request
+api-test	GET	/api/scenario/run/{id}	接口测试-接口场景管理-场景执行	ApiScenarioController#run	@PathVariable String id, @RequestParam(required = false) String reportId
+api-test	POST	/api/scenario/schedule-config	接口测试-接口场景管理-定时任务配置	ApiScenarioController#scheduleConfig	@Validated @RequestBody ApiScenarioScheduleConfigRequest request
+api-test	GET	/api/scenario/schedule-config-delete/{scenarioId}	接口测试-接口场景管理-删除定时任务配置	ApiScenarioController#deleteScheduleConfig	@PathVariable String scenarioId
+api-test	POST	/api/scenario/statistics	接口测试-接口场景管理-获取通过率	ApiScenarioController#selectTestPlanMetricById	@RequestBody List<String> ids
+api-test	POST	/api/scenario/step/file/copy	接口测试-接口场景管理-复制步骤时，复制步骤文件	ApiScenarioController#copyStepFile	@Validated @RequestBody ApiScenarioStepFileCopyRequest request
+api-test	POST	/api/scenario/step/get/un-save	接口测试-接口场景管理-获取未保存的场景步骤详情	ApiScenarioController#getUnsavedStepDetail	@Validated @RequestBody ApiScenarioStepDetailRequest request
+api-test	GET	/api/scenario/step/get/{stepId}	接口测试-接口场景管理-获取场景步骤详情	ApiScenarioController#getStepDetail	@PathVariable String stepId
+api-test	GET	/api/scenario/step/resource-info/{resourceId}	接口测试-接口场景管理-获取步骤关联资源的信息	ApiScenarioController#getStepResourceInfo	@PathVariable String resourceId, @RequestParam String resourceType
+api-test	POST	/api/scenario/step/transfer	接口测试-接口场景管理-场景步骤-附件-文件转存	ApiScenarioController#stepTransfer	@Validated @RequestBody ApiTransferRequest request
+api-test	GET	/api/scenario/stop/{taskId}	接口测试-接口场景管理-导出-停止导出	ApiScenarioController#caseStopExport	@PathVariable String taskId
+api-test	POST	/api/scenario/transfer	接口测试-接口场景管理-场景-附件-文件转存	ApiScenarioController#transfer	@Validated @RequestBody ApiTransferRequest request
+api-test	GET	/api/scenario/transfer/options/{projectId}	接口测试-接口场景管理-场景-附件-转存目录下拉框	ApiScenarioController#options	@PathVariable String projectId
+api-test	POST	/api/scenario/trash/page	接口测试-接口场景管理-场景列表(deleted 状态为 1 时为回收站数据)	ApiScenarioController#getTrashPage	@Validated @RequestBody ApiScenarioPageRequest request
+api-test	POST	/api/scenario/update	接口测试-接口场景管理-更新场景	ApiScenarioController#update	@Validated @RequestBody ApiScenarioUpdateRequest request
+api-test	GET	/api/scenario/update-priority/{id}/{priority}	接口测试-接口场景管理-更新等级	ApiScenarioController#updatePriority	@PathVariable String id, @PathVariable String priority
+api-test	GET	/api/scenario/update-status/{id}/{status}	接口测试-接口场景管理-更新状态	ApiScenarioController#updateStatus	@PathVariable String id, @PathVariable String status
+api-test	POST	/api/scenario/upload/temp/file	接口测试-接口场景管理-上传场景所需的文件资源，并返回文件ID	ApiScenarioController#uploadTempFile	@RequestParam("file") MultipartFile file
+api-test	POST	/api/share/doc/gen	接口测试-接口管理-接口文档分享	ApiShareController#genApiDocShareInfo	@RequestBody ApiDefinitionDocRequest request
+api-test	GET	/api/share/doc/view/{shareId}	接口测试-接口管理-接口文档分享查看	ApiShareController#shareDocView	@PathVariable String shareId
+api-test	GET	/api/test/common-script/{scriptId}	获取最新的公共脚本信息	ApiTestController#getCommonScriptInfo	@PathVariable String scriptId
+api-test	POST	/api/test/custom/func/run	项目管理-公共脚本-脚本测试	ApiTestController#run	@Validated @RequestBody CustomFunctionRunRequest runRequest
+api-test	POST	/api/test/download	执行结果附件下载	ApiTestController#download	@RequestBody TextNode path, HttpServletResponse response
+api-test	GET	/api/test/env-list/{projectId}	接口测试-环境列表	ApiTestController#getEnvList	@PathVariable String projectId
+api-test	GET	/api/test/environment/{environmentId}	接口测试-获取环境中数据源等参数	ApiTestController#getEnvironmentConfig	@PathVariable String environmentId
+api-test	GET	/api/test/get-pool/{projectId}	接口测试-获取资源池	ApiTestController#getPoolId	@PathVariable String projectId
+api-test	POST	/api/test/mock	获取mock数据	ApiTestController#mock	@RequestBody TextNode key
+api-test	POST	/api/test/plugin/form/option	接口测试-获取插件表单选项	ApiTestController#getFormOptions	@Validated @RequestBody ApiTestPluginOptionRequest request
+api-test	GET	/api/test/plugin/script/{pluginId}	获取协议插件的的协议列表	ApiTestController#getApiProtocolScript	@PathVariable String pluginId
+api-test	GET	/api/test/pool-option/{projectId}	接口测试-获取资源池	ApiTestController#getPool	@PathVariable String projectId
+api-test	GET	/api/test/protocol/{organizationId}	获取协议插件的的协议列表	ApiTestController#getProtocols	@PathVariable String organizationId
+api-test	DELETE	/mock-server/{projectNum}/{apiNum}/**		MockServerController#deleteMockRequest	@PathVariable String projectNum, @PathVariable String apiNum, HttpServletRequest request
+api-test	GET	/mock-server/{projectNum}/{apiNum}/**		MockServerController#getMockRequest	@PathVariable String projectNum, @PathVariable String apiNum, HttpServletRequest request
+api-test	HEAD	/mock-server/{projectNum}/{apiNum}/**		MockServerController#headerRequest	@PathVariable String projectNum, @PathVariable String apiNum, HttpServletRequest request
+api-test	OPTIONS	/mock-server/{projectNum}/{apiNum}/**		MockServerController#optionsRequest	@PathVariable String projectNum, @PathVariable String apiNum, HttpServletRequest request
+api-test	PATCH	/mock-server/{projectNum}/{apiNum}/**		MockServerController#patchMockRequest	@PathVariable String projectNum, @PathVariable String apiNum, HttpServletRequest request
+api-test	POST	/mock-server/{projectNum}/{apiNum}/**		MockServerController#postMockRequest	@PathVariable String projectNum, @PathVariable String apiNum, HttpServletRequest request
+api-test	PUT	/mock-server/{projectNum}/{apiNum}/**		MockServerController#putMockRequest	@PathVariable String projectNum, @PathVariable String apiNum, HttpServletRequest request
+api-test	TRACE	/mock-server/{projectNum}/{apiNum}/**		MockServerController#traceRequest	@PathVariable String projectNum, @PathVariable String apiNum, HttpServletRequest request
+api-test	POST	/task/center/api/org/real-time/page	组织-任务中心-接口用例/场景-实时任务列表	ApiTaskCenterController#orgList	@Validated @RequestBody TaskCenterPageRequest request
+api-test	POST	/task/center/api/org/stop	组织-任务中心-接口用例/场景-停止任务	ApiTaskCenterController#orgStop	@Validated @RequestBody TaskCenterBatchRequest request
+api-test	GET	/task/center/api/org/stop/{moduleType}/{id}	组织-任务中心-接口用例/场景-停止任务	ApiTaskCenterController#stopOrgById	@PathVariable String moduleType, @PathVariable String id
+api-test	POST	/task/center/api/project/real-time/page	项目-任务中心-接口用例/场景-实时任务列表	ApiTaskCenterController#projectList	@Validated @RequestBody TaskCenterPageRequest request
+api-test	POST	/task/center/api/project/stop	项目-任务中心-接口用例/场景-停止任务	ApiTaskCenterController#projectStop	@Validated @RequestBody TaskCenterBatchRequest request
+api-test	GET	/task/center/api/project/stop/{moduleType}/{id}	项目-任务中心-接口用例/场景-停止任务	ApiTaskCenterController#stopById	@PathVariable String moduleType, @PathVariable String id
+api-test	POST	/task/center/api/system/real-time/page	系统-任务中心-接口用例/场景-实时任务列表	ApiTaskCenterController#systemList	@Validated @RequestBody TaskCenterPageRequest request
+api-test	POST	/task/center/api/system/stop	系统-任务中心-接口用例/场景-停止任务	ApiTaskCenterController#systemStop	@Validated @RequestBody TaskCenterBatchRequest request
+api-test	GET	/task/center/api/system/stop/{moduleType}/{id}	系统-任务中心-接口用例/场景-停止任务	ApiTaskCenterController#stopSystemById	@PathVariable String moduleType, @PathVariable String id
+app	GET	/		IndexController#index	-
+app	GET	/error		CustomErrorController#redirectRoot	-
+app	GET	/login		IndexController#login	-
+bug-management	POST	/bug/add	缺陷管理-列表-创建缺陷	BugController#add	@Validated({Created.class}) @RequestPart(value = "request") BugEditRequest request, @RequestPart(value = "files", required = false) List<MultipartFile> files
+bug-management	POST	/bug/attachment/check-update	缺陷管理-附件-检查关联文件集合是否存在更新	BugAttachmentController#checkUpdate	@RequestBody List<String> fileIds
+bug-management	POST	/bug/attachment/delete	缺陷管理-附件-删除/取消关联文件	BugAttachmentController#deleteFile	@RequestBody BugDeleteFileRequest request
+bug-management	POST	/bug/attachment/download	缺陷管理-附件-下载	BugAttachmentController#download	@Validated @RequestBody BugFileSourceRequest request
+bug-management	POST	/bug/attachment/file/page	缺陷管理-附件-关联文件库文件列表	BugAttachmentController#page	@Validated @RequestBody FileMetadataTableRequest request
+bug-management	GET	/bug/attachment/list/{bugId}	缺陷管理-附件-列表	BugAttachmentController#page	@PathVariable String bugId
+bug-management	POST	/bug/attachment/preview	缺陷管理-附件-预览	BugAttachmentController#preview	@Validated @RequestBody BugFileSourceRequest request
+bug-management	GET	/bug/attachment/preview/md/{projectId}/{fileId}/{compressed}	缺陷管理-富文本缩略图-预览	BugAttachmentController#previewMd	@PathVariable String projectId, @PathVariable String fileId, @PathVariable("compressed") boolean compressed
+bug-management	POST	/bug/attachment/transfer	缺陷管理-附件-本地文件转存	BugAttachmentController#transfer	@Validated @RequestBody BugFileTransferRequest request
+bug-management	GET	/bug/attachment/transfer/options/{projectId}	缺陷管理-附件-转存文件库模块集合	BugAttachmentController#options	@PathVariable String projectId
+bug-management	POST	/bug/attachment/update	缺陷管理-附件-更新关联文件	BugAttachmentController#update	@Validated @RequestBody BugDeleteFileRequest request
+bug-management	POST	/bug/attachment/upload	缺陷管理-附件-上传/关联文件	BugAttachmentController#uploadFile	@Validated @RequestPart("request") BugUploadFileRequest request, @RequestPart(value = "file", required = false) MultipartFile file
+bug-management	POST	/bug/attachment/upload/md/file	缺陷管理-富文本附件-上传	BugAttachmentController#upload	@RequestParam("file") MultipartFile file
+bug-management	POST	/bug/batch-delete	缺陷管理-列表-批量删除缺陷	BugController#batchDelete	@Validated @RequestBody BugBatchRequest request
+bug-management	POST	/bug/batch-update	缺陷管理-列表-批量编辑缺陷	BugController#batchUpdate	@Validated @RequestBody BugBatchUpdateRequest request
+bug-management	GET	/bug/case/check-permission/{projectId}/{caseType}	缺陷管理-关联用例-查看用例权限校验	BugRelateCaseController#checkPermission	@PathVariable String projectId, @PathVariable String caseType
+bug-management	POST	/bug/case/page	缺陷管理-关联用例-列表分页查询	BugRelateCaseController#page	@Validated @RequestBody BugRelatedCasePageRequest request
+bug-management	POST	/bug/case/relate	缺陷管理-关联用例-关联	BugRelateCaseController#relate	@Validated @RequestBody AssociateOtherCaseRequest request
+bug-management	POST	/bug/case/un-relate/module/count	缺陷管理-关联用例-未关联用例-模块树数量	BugRelateCaseController#countTree	@RequestBody @Validated AssociateCaseModuleRequest request
+bug-management	POST	/bug/case/un-relate/module/tree	缺陷管理-关联用例-未关联用例-模块树	BugRelateCaseController#getTree	@RequestBody @Validated AssociateCaseModuleRequest request
+bug-management	POST	/bug/case/un-relate/page	缺陷管理-关联用例-未关联用例-列表分页	BugRelateCaseController#unRelatedPage	@Validated @RequestBody TestCasePageProviderRequest request
+bug-management	GET	/bug/case/un-relate/{id}	缺陷管理-关联用例-取消关联用例	BugRelateCaseController#unRelate	@PathVariable String id
+bug-management	GET	/bug/check-exist/{id}	缺陷管理-列表-校验缺陷是否存在	BugController#check	@PathVariable String id
+bug-management	POST	/bug/comment/add	缺陷管理-评论-新增/回复评论	BugCommentController#add	@RequestBody BugCommentEditRequest request
+bug-management	GET	/bug/comment/delete/{commentId}	缺陷管理-评论-删除评论	BugCommentController#delete	@PathVariable String commentId
+bug-management	GET	/bug/comment/get/{bugId}	缺陷管理-评论-获取评论集合	BugCommentController#get	@PathVariable String bugId
+bug-management	POST	/bug/comment/update	缺陷管理-评论-编辑评论	BugCommentController#update	@RequestBody BugCommentEditRequest request
+bug-management	GET	/bug/current-platform/{projectId}	缺陷管理-列表-获取当前项目所属平台	BugController#getCurrentPlatform	@PathVariable String projectId
+bug-management	GET	/bug/delete/{id}	缺陷管理-列表-删除缺陷	BugController#delete	@PathVariable String id
+bug-management	POST	/bug/edit/pos	缺陷管理-列表-拖拽排序	BugController#editPos	@Validated @RequestBody PosRequest request
+bug-management	POST	/bug/export	缺陷管理-列表-批量导出缺陷	BugController#export	@Validated @RequestBody BugExportRequest request
+bug-management	GET	/bug/export/columns/{projectId}	缺陷管理-列表-获取导出字段配置	BugController#getExportColumns	@PathVariable String projectId
+bug-management	GET	/bug/follow/{id}	缺陷管理-详情-关注缺陷	BugController#follow	@PathVariable String id
+bug-management	GET	/bug/get/{id}	缺陷管理-列表-查看缺陷(详情&&编辑&&复制)	BugController#get	@PathVariable String id
+bug-management	GET	/bug/header/columns-option/{projectId}	缺陷管理-列表-获取表头状态选项	BugController#getHeaderOption	@PathVariable String projectId
+bug-management	GET	/bug/header/custom-field/{projectId}	缺陷管理-列表-获取表头自定义字段集合	BugController#getHeaderFields	@PathVariable String projectId
+bug-management	POST	/bug/history/page	缺陷管理-变更历史-列表	BugHistoryController#page	@Validated @RequestBody OperationHistoryRequest request
+bug-management	POST	/bug/page	缺陷管理-列表-分页获取缺陷列表	BugController#page	@Validated @RequestBody BugPageRequest request
+bug-management	POST	/bug/sync/all	缺陷管理-列表-同步缺陷(区间)	BugController#syncAll	@RequestBody BugSyncRequest request
+bug-management	GET	/bug/sync/check/{projectId}	缺陷管理-列表-校验缺陷同步状态	BugController#checkStatus	@PathVariable String projectId
+bug-management	GET	/bug/sync/{projectId}	缺陷管理-列表-同步缺陷	BugController#sync	@PathVariable String projectId
+bug-management	POST	/bug/template/detail	缺陷管理-详情-获取模板详情内容	BugController#getTemplateDetail	@RequestBody BugTemplateRequest request
+bug-management	GET	/bug/template/option/{projectId}	缺陷管理-详情-获取当前项目模板选项	BugController#getTemplateOption	@PathVariable String projectId
+bug-management	POST	/bug/trash/batch-delete	缺陷管理-回收站-批量彻底删除	BugTrashController#batchDelete	@Validated @RequestBody BugBatchRequest request
+bug-management	POST	/bug/trash/batch-recover	缺陷管理-回收站-批量恢复	BugTrashController#batchRecover	@Validated @RequestBody BugBatchRequest request
+bug-management	GET	/bug/trash/delete/{id}	缺陷管理-回收站-彻底删除	BugTrashController#deleteTrash	@PathVariable String id
+bug-management	POST	/bug/trash/page	缺陷管理-回收站-获取缺陷列表	BugTrashController#page	@Validated @RequestBody BugPageRequest request
+bug-management	GET	/bug/trash/recover/{id}	缺陷管理-回收站-恢复	BugTrashController#recover	@PathVariable String id
+bug-management	GET	/bug/unfollow/{id}	缺陷管理-详情-取消关注缺陷	BugController#unfollow	@PathVariable String id
+bug-management	POST	/bug/update	缺陷管理-列表-编辑缺陷	BugController#update	@Validated({Updated.class}) @RequestPart(value = "request") BugEditRequest request, @RequestPart(value = "files", required = false) List<MultipartFile> files
+case-management	POST	/attachment/check-update	用例管理-功能用例-附件-检查文件是否存在更新	FunctionalCaseAttachmentController#checkUpdate	@RequestBody List<String> fileIds
+case-management	POST	/attachment/delete/file	用例管理-功能用例-删除文件并取消关联用例	FunctionalCaseAttachmentController#deleteFile	@Validated @RequestBody FunctionalCaseDeleteFileRequest request
+case-management	POST	/attachment/download	用例管理-功能用例-附件/富文本(原图/文件)-文件下载	FunctionalCaseAttachmentController#download	@Validated @RequestBody FunctionalCaseFileRequest request
+case-management	GET	/attachment/download/file/{projectId}/{fileId}/{compressed}	用例管理-功能用例-预览上传的富文本里所需的文件资源原图	FunctionalCaseAttachmentController#downloadImgById	@PathVariable String projectId, @PathVariable String fileId, @Schema(description = "查看压缩图片", requiredMode = Schema.RequiredMode.REQUIRED) @PathVariable("compressed") boolean compressed
+case-management	GET	/attachment/options/{projectId}	用例管理-功能用例-附件-转存目录下拉框	FunctionalCaseAttachmentController#options	@PathVariable String projectId
+case-management	POST	/attachment/page	用例管理-功能用例-附件-关联文件列表分页接口	FunctionalCaseAttachmentController#page	@Validated @RequestBody FileMetadataTableRequest request
+case-management	POST	/attachment/preview	用例管理-功能用例-附件/富文本(原图/文件)-文件预览	FunctionalCaseAttachmentController#preview	@Validated @RequestBody FunctionalCaseFileRequest request
+case-management	POST	/attachment/transfer	用例管理-功能用例-附件-文件转存	FunctionalCaseAttachmentController#transfer	@Validated @RequestBody AttachmentTransferRequest request
+case-management	GET	/attachment/update/{projectId}/{id}	用例管理-功能用例-附件-更新文件	FunctionalCaseAttachmentController#update	@PathVariable String projectId, @PathVariable String id
+case-management	POST	/attachment/upload/file	用例管理-功能用例-上传文件并关联用例	FunctionalCaseAttachmentController#uploadFile	@Validated @RequestPart("request") FunctionalCaseAssociationFileRequest request, @RequestPart(value = "file", required = false) MultipartFile file
+case-management	POST	/attachment/upload/temp/file	用例管理-功能用例-上传富文本里所需的文件资源，并返回文件ID	FunctionalCaseAttachmentController#upload	@RequestParam("file") MultipartFile file
+case-management	POST	/case/review/add	用例管理-用例评审-创建用例评审	CaseReviewController#addCaseReview	@Validated @RequestBody CaseReviewRequest request
+case-management	POST	/case/review/associate	用例管理-用例评审-关联用例	CaseReviewController#associateCase	@Validated @RequestBody CaseReviewAssociateRequest request
+case-management	POST	/case/review/batch/move	用例管理-用例评审-批量移动用例评审	CaseReviewController#batchMoveCaseReview	@Validated @RequestBody CaseReviewBatchRequest request
+case-management	POST	/case/review/copy	用例管理-用例评审-复制用例评审	CaseReviewController#copyCaseReview	@Validated @RequestBody CaseReviewCopyRequest request
+case-management	GET	/case/review/delete/{projectId}/{reviewId}	用例管理-用例评审-删除用例评审	CaseReviewController#deleteCaseReview	@PathVariable String reviewId, @PathVariable String projectId
+case-management	POST	/case/review/detail/batch/disassociate	用例管理-用例评审-评审列表-评审详情-列表-批量取消关联用例	CaseReviewFunctionalCaseController#batchDisassociate	@Validated @RequestBody BaseReviewCaseBatchRequest request
+case-management	POST	/case/review/detail/batch/edit/reviewers	用例管理-用例评审-评审列表-评审详情-列表-批量修改评审人	CaseReviewFunctionalCaseController#batchEditReviewUser	@Validated @RequestBody BatchEditReviewerRequest request
+case-management	POST	/case/review/detail/batch/review	用例管理-用例评审-评审列表-评审详情-列表-批量评审	CaseReviewFunctionalCaseController#batchReview	@Validated @RequestBody BatchReviewFunctionalCaseRequest request
+case-management	POST	/case/review/detail/edit/pos	用例管理-用例评审-评审列表-评审详情-列表-拖拽排序	CaseReviewFunctionalCaseController#editPos	@Validated @RequestBody CaseReviewFunctionalCasePosRequest request
+case-management	GET	/case/review/detail/get-ids/{reviewId}	用例管理-用例评审-评审列表-评审详情-获取已关联用例id集合(关联用例弹窗前调用)	CaseReviewFunctionalCaseController#getCaseIds	@PathVariable String reviewId
+case-management	POST	/case/review/detail/mind/multiple/review	评审详情-脑图-多人评审返回评审结果	CaseReviewFunctionalCaseController#mindReview	@Validated @RequestBody MindReviewFunctionalCaseRequest request
+case-management	POST	/case/review/detail/module/count	用例管理-用例评审-评审列表-评审详情-已关联用例统计模块数量	CaseReviewFunctionalCaseController#moduleCount	@Validated @RequestBody ReviewFunctionalCasePageRequest request
+case-management	POST	/case/review/detail/page	用例管理-用例评审-评审列表-评审详情-已关联用例列表	CaseReviewFunctionalCaseController#page	@Validated @RequestBody ReviewFunctionalCasePageRequest request
+case-management	GET	/case/review/detail/reviewer/list/{reviewId}/{caseId}	用例管理-用例评审-评审列表-评审详情-获取单个用例的评审人	CaseReviewFunctionalCaseController#getReviewerList	@Schema(description = "评审id", requiredMode = Schema.RequiredMode.REQUIRED) @PathVariable("reviewId") String reviewId, @Schema(description = "用例id", requiredMode = Schema.RequiredMode.REQUIRED) @PathVariable("caseId") String caseId
+case-management	GET	/case/review/detail/reviewer/status/total/{reviewId}/{caseId}	用例管理-用例评审-评审列表-评审详情-评审总结过结果和每个评审人最后结果气泡数据	CaseReviewFunctionalCaseController#getUserAndStatus	@Schema(description = "评审id", requiredMode = Schema.RequiredMode.REQUIRED) @PathVariable("reviewId") String reviewId, @Schema(description = "用例id", requiredMode = Schema.RequiredMode.REQUIRED) @PathVariable("caseId") String caseId
+case-management	GET	/case/review/detail/reviewer/status/{reviewId}/{caseId}	用例管理-用例评审-评审列表-评审详情-评审结果的气泡数据	CaseReviewFunctionalCaseController#getUserStatus	@Schema(description = "评审id", requiredMode = Schema.RequiredMode.REQUIRED) @PathVariable("reviewId") String reviewId, @Schema(description = "用例id", requiredMode = Schema.RequiredMode.REQUIRED) @PathVariable("caseId") String caseId
+case-management	GET	/case/review/detail/tree/{reviewId}	用例管理-用例评审-评审列表-评审详情-已关联用例列表模块树	CaseReviewFunctionalCaseController#getTree	@PathVariable String reviewId
+case-management	GET	/case/review/detail/{id}	用例管理-用例评审-查看评审详情	CaseReviewController#getCaseReviewDetail	@PathVariable String id
+case-management	GET	/case/review/disassociate/{reviewId}/{caseId}	用例管理-用例评审-取消关联用例	CaseReviewController#disassociate	@PathVariable String reviewId, @PathVariable String caseId
+case-management	POST	/case/review/edit	用例管理-用例评审-编辑用例评审	CaseReviewController#editCaseReview	@Validated({Updated.class}) @RequestBody CaseReviewRequest request
+case-management	POST	/case/review/edit/follower	用例管理-用例评审-关注/取消关注用例	CaseReviewController#editFollower	@Validated @RequestBody CaseReviewFollowerRequest request
+case-management	POST	/case/review/edit/pos	用例管理-用例评审-拖拽排序	CaseReviewController#editPos	@Validated @RequestBody PosRequest request
+case-management	POST	/case/review/module/add	用例管理-用例评审-模块-添加模块	CaseReviewModuleController#add	@RequestBody @Validated CaseReviewModuleCreateRequest request
+case-management	POST	/case/review/module/count	用例管理-用例评审-统计模块数量	CaseReviewController#moduleCount	@Validated @RequestBody CaseReviewPageRequest request
+case-management	GET	/case/review/module/delete/{moduleId}	用例管理-用例评审-模块-删除模块	CaseReviewModuleController#deleteNode	@PathVariable String moduleId
+case-management	POST	/case/review/module/move	用例管理-用例评审-模块-移动模块	CaseReviewModuleController#moveNode	@Validated @RequestBody NodeMoveRequest request
+case-management	GET	/case/review/module/tree/{projectId}	用例管理-用例评审-模块-获取模块树	CaseReviewModuleController#getTree	@PathVariable String projectId
+case-management	POST	/case/review/module/update	用例管理-用例评审-模块-修改模块	CaseReviewModuleController#list	@RequestBody @Validated CaseReviewModuleUpdateRequest request
+case-management	POST	/case/review/page	用例管理-用例评审-用例列表查询	CaseReviewController#getFunctionalCasePage	@Validated @RequestBody CaseReviewPageRequest request
+case-management	GET	/case/review/user-option/{projectId}	用例管理-用例评审-获取具有评审权限的用户	CaseReviewController#getReviewUserList	@PathVariable String projectId, @Schema(description = "查询关键字，根据邮箱和用户名查询") @RequestParam(value = "keyword", required = false) String keyword
+case-management	POST	/functional/case/add	用例管理-功能用例-新增用例	FunctionalCaseController#addFunctionalCase	@Validated @RequestPart("request") FunctionalCaseAddRequest request, @RequestPart(value = "files", required = false) List<MultipartFile> files
+case-management	POST	/functional/case/ai/batch/save	用例管理-功能用例-多条AI数据生成用例对象	FunctionalCaseAIController#transformToDTO	@Validated @RequestBody FunctionalCaseAIChatRequest request
+case-management	POST	/functional/case/ai/chat	用例管理-功能用例-AI对话	FunctionalCaseAIController#chat	@RequestBody AIChatRequest request
+case-management	GET	/functional/case/ai/get/config	用例管理-功能用例-获取用户AI提示词	FunctionalCaseAIController#getUserPrompt	-
+case-management	POST	/functional/case/ai/save/config	用例管理-功能用例-保存用户AI提示词	FunctionalCaseAIController#saveUserPrompt	@RequestBody FunctionalCaseAIConfigDTO configDTO
+case-management	POST	/functional/case/ai/transform	用例管理-功能用例-单条AI数据生成用例对象	FunctionalCaseAIController#transformToDTO	@Validated @RequestBody AIChatRequest request
+case-management	POST	/functional/case/batch/copy	用例管理-功能用例-批量复制用例	FunctionalCaseController#batchCopyFunctionalCase	@Validated @RequestBody FunctionalCaseBatchMoveRequest request
+case-management	POST	/functional/case/batch/delete-to-gc	用例管理-功能用例-批量删除用例	FunctionalCaseController#batchDeleteFunctionalCaseToGc	@Validated @RequestBody FunctionalCaseBatchRequest request
+case-management	POST	/functional/case/batch/edit	用例管理-功能用例-批量编辑用例	FunctionalCaseController#batchEditFunctionalCase	@Validated @RequestBody FunctionalCaseBatchEditRequest request
+case-management	POST	/functional/case/batch/move	用例管理-功能用例-批量移动用例	FunctionalCaseController#batchMoveFunctionalCase	@Validated @RequestBody FunctionalCaseBatchMoveRequest request
+case-management	GET	/functional/case/check/export-task	用例管理-功能用例-导出任务校验	FunctionalCaseController#checkExportTask	-
+case-management	GET	/functional/case/comment/delete/{commentId}	用例管理-功能用例-用例评论-删除评论	FunctionalCaseCommentController#deleteComment	@PathVariable String commentId
+case-management	GET	/functional/case/comment/get/list/{caseId}	用例管理-功能用例-用例评论-获取用例评论	FunctionalCaseCommentController#getCommentList	@PathVariable String caseId
+case-management	POST	/functional/case/comment/save	用例管理-功能用例-用例评论-创建评论	FunctionalCaseCommentController#saveComment	@Validated({Created.class}) @RequestBody FunctionalCaseCommentRequest functionalCaseCommentRequest
+case-management	POST	/functional/case/comment/update	用例管理-功能用例-用例评论-修改评论	FunctionalCaseCommentController#updateComment	@Validated({Updated.class}) @RequestBody FunctionalCaseCommentRequest functionalCaseCommentRequest
+case-management	GET	/functional/case/custom/field/{projectId}	用例管理-功能用例-获取表头自定义字段(高级搜索中的自定义字段)	FunctionalCaseController#getTableCustomField	@PathVariable String projectId
+case-management	GET	/functional/case/default/template/field/{projectId}	用例管理-功能用例-获取默认模板自定义字段	FunctionalCaseController#getDefaultTemplateField	@PathVariable String projectId
+case-management	POST	/functional/case/delete	用例管理-功能用例-删除用例	FunctionalCaseController#deleteFunctionalCase	@Validated @RequestBody FunctionalCaseDeleteRequest request
+case-management	POST	/functional/case/demand/add	用例管理-功能用例详情-关联需求-新增/关联需求	FunctionalCaseDemandController#addDemand	@RequestBody @Validated FunctionalCaseDemandRequest request
+case-management	POST	/functional/case/demand/batch/relevance	用例管理-功能用例列表-关联需求-批量关联新增需求	FunctionalCaseDemandController#batchRelevance	@RequestBody @Validated FunctionalCaseDemandBatchRequest request
+case-management	GET	/functional/case/demand/cancel/{id}	用例管理-功能用例-关联需求-取消关联需求	FunctionalCaseDemandController#deleteDemand	@PathVariable @NotBlank(message = "{functional_case.id.not_blank}") String id
+case-management	POST	/functional/case/demand/page	用例管理-功能用例-关联需求-获取已关联的需求列表	FunctionalCaseDemandController#listFunctionalCaseDemands	@Validated @RequestBody QueryDemandListRequest request
+case-management	POST	/functional/case/demand/third/list/page	用例管理-功能用例-关联需求-获取三方需求列表	FunctionalCaseDemandController#pageDemand	@RequestBody @Validated FunctionalThirdDemandPageRequest request
+case-management	POST	/functional/case/demand/update	用例管理-功能用例-关联需求-更新需求	FunctionalCaseDemandController#updateDemand	@RequestBody @Validated({Updated.class}) FunctionalCaseDemandRequest request
+case-management	GET	/functional/case/detail/{id}	用例管理-功能用例-查看用例详情	FunctionalCaseController#getFunctionalCaseDetail	@PathVariable String id
+case-management	GET	/functional/case/download/excel/template/{projectId}	用例管理-功能用例-excel导入-下载模板	FunctionalCaseController#testCaseTemplateExport	@PathVariable String projectId, HttpServletResponse response
+case-management	GET	/functional/case/download/file/{projectId}/{fileId}	用例管理-功能用例-下载文件	FunctionalCaseController#downloadImgById	@PathVariable String projectId, @PathVariable String fileId
+case-management	GET	/functional/case/download/xmind/template/{projectId}	用例管理-功能用例-xmind导入-下载模板	FunctionalCaseController#xmindTemplateExport	@PathVariable String projectId, HttpServletResponse response
+case-management	POST	/functional/case/edit/follower	用例管理-功能用例-关注/取消关注用例	FunctionalCaseController#editFollower	@Validated @RequestBody FunctionalCaseFollowerRequest request
+case-management	POST	/functional/case/edit/pos	用例管理-功能用例-拖拽排序	FunctionalCaseController#editPos	@Validated @RequestBody PosRequest request
+case-management	GET	/functional/case/export/columns/{projectId}	用例管理-获取导出字段配置	FunctionalCaseController#getExportColumns	@PathVariable String projectId
+case-management	POST	/functional/case/export/excel	用例管理-功能用例-excel导出	FunctionalCaseController#testCaseExport	@Validated @RequestBody FunctionalCaseExportRequest request
+case-management	POST	/functional/case/export/xmind	用例管理-功能用例-xmind导出	FunctionalCaseController#caseExportXmind	@Validated @RequestBody FunctionalCaseExportRequest request
+case-management	POST	/functional/case/import/excel	用例管理-功能用例-excel导入	FunctionalCaseController#importExcel	@RequestPart("request") FunctionalCaseImportRequest request, @RequestPart(value = "file", required = false) MultipartFile file
+case-management	POST	/functional/case/import/xmind	用例管理-功能用例-xmind导入	FunctionalCaseController#importXMind	@RequestPart("request") FunctionalCaseImportRequest request, @RequestPart(value = "file", required = false) MultipartFile file
+case-management	POST	/functional/case/module/add	用例管理-功能用例-模块-添加模块	FunctionalCaseModuleController#add	@RequestBody @Validated FunctionalCaseModuleCreateRequest request
+case-management	POST	/functional/case/module/count	用例管理-功能用例-统计模块数量	FunctionalCaseController#moduleCount	@Validated @RequestBody FunctionalCasePageRequest request
+case-management	GET	/functional/case/module/delete/{moduleId}	用例管理-功能用例-模块-删除模块	FunctionalCaseModuleController#deleteNode	@PathVariable String moduleId
+case-management	POST	/functional/case/module/move	用例管理-功能用例-模块-移动模块	FunctionalCaseModuleController#moveNode	@Validated @RequestBody NodeMoveRequest request
+case-management	GET	/functional/case/module/trash/tree/{projectId}	用例管理-功能用例-回收站-模块-获取模块树	FunctionalCaseModuleController#getTrashTree	@PathVariable String projectId
+case-management	GET	/functional/case/module/tree/{projectId}	用例管理-功能用例-模块-获取模块树	FunctionalCaseModuleController#getTree	@PathVariable String projectId
+case-management	POST	/functional/case/module/update	用例管理-功能用例-模块-修改模块	FunctionalCaseModuleController#list	@RequestBody @Validated FunctionalCaseModuleUpdateRequest request
+case-management	POST	/functional/case/operation-history	用例管理-功能用例-变更历史	FunctionalCaseController#operationHistoryList	@Validated @RequestBody OperationHistoryRequest request
+case-management	POST	/functional/case/page	用例管理-功能用例-用例列表查询	FunctionalCaseController#getFunctionalCasePage	@Validated @RequestBody FunctionalCasePageRequest request
+case-management	POST	/functional/case/pre-check/excel	用例管理-功能用例-excel导入检查	FunctionalCaseController#preCheckExcel	@RequestPart("request") FunctionalCaseImportRequest request, @RequestPart(value = "file", required = false) MultipartFile file
+case-management	POST	/functional/case/pre-check/xmind	用例管理-功能用例-xmind导入检查	FunctionalCaseController#preCheckXMind	@RequestPart("request") FunctionalCaseImportRequest request, @RequestPart(value = "file", required = false) MultipartFile file
+case-management	POST	/functional/case/relationship/add	用例管理-功能用例-用例详情-前后置关系-添加前后置关系	FunctionalCaseRelationshipController#add	@Validated @RequestBody RelationshipAddRequest request
+case-management	POST	/functional/case/relationship/delete	用例管理-功能用例-用例详情-前后置关系-取消关联	FunctionalCaseRelationshipController#delete	@Validated @RequestBody RelationshipDeleteRequest request
+case-management	GET	/functional/case/relationship/get-ids/{caseId}	用例管理-功能用例-用例详情-前后置关系-获取已关联用例id集合(关联用例弹窗前调用)	FunctionalCaseRelationshipController#getCaseIds	@PathVariable String caseId
+case-management	POST	/functional/case/relationship/page	用例管理-功能用例-用例详情-前后置关系-列表查询	FunctionalCaseRelationshipController#getRelationshipCase	@Validated @RequestBody RelationshipRequest request
+case-management	POST	/functional/case/relationship/relate/page	用例管理-功能用例-用例详情-前后置关系-弹窗获取用例列表	FunctionalCaseRelationshipController#getFunctionalCasePage	@Validated @RequestBody RelationshipPageRequest request
+case-management	GET	/functional/case/review/comment/{caseId}	用例管理-功能用例-评审-获取评审评论历史	FunctionalCaseReviewController#getCaseReviewHistory	@PathVariable String caseId
+case-management	POST	/functional/case/review/page	用例管理-功能用例-评审-列表	FunctionalCaseReviewController#getFunctionalCasePage	@Validated @RequestBody FunctionalCaseReviewListRequest request
+case-management	GET	/functional/case/stop/{taskId}	用例管理-功能用例-导出-停止导出	FunctionalCaseController#caseStopExport	@PathVariable String taskId
+case-management	POST	/functional/case/test/associate/bug	用例管理-功能用例-关联其他用例-关联缺陷	FunctionalTestCaseController#associateBug	@Validated @RequestBody AssociateBugRequest request
+case-management	POST	/functional/case/test/associate/bug/page	用例管理-功能用例-关联其他用例-获取缺陷列表	FunctionalTestCaseController#associateBugList	@Validated @RequestBody BugPageProviderRequest request
+case-management	POST	/functional/case/test/associate/case	用例管理-功能用例-关联其他用例-关联用例	FunctionalTestCaseController#associateCase	@Validated @RequestBody AssociateOtherCaseRequest request
+case-management	POST	/functional/case/test/associate/case/module/count	用例管理-功能用例-关联其他用例-统计需要关联用例模块数量	FunctionalTestCaseController#moduleCount	@Validated @RequestBody TestCasePageProviderRequest request
+case-management	POST	/functional/case/test/associate/case/module/tree	用例管理-功能用例-关联其他用例-获取需要关联的用例模块树	FunctionalTestCaseController#getTree	@RequestBody @Validated AssociateCaseModuleRequest request
+case-management	POST	/functional/case/test/associate/case/page	用例管理-功能用例-关联其他用例-获取需要关联的用例列表	FunctionalTestCaseController#associateOtherCaseList	@Validated @RequestBody TestCasePageProviderRequest request
+case-management	GET	/functional/case/test/disassociate/bug/{id}	用例管理-功能用例-关联其他用例-取消关联缺陷	FunctionalTestCaseController#disassociateBug	@PathVariable String id
+case-management	POST	/functional/case/test/disassociate/case	用例管理-功能用例-关联其他用例-取消关联用例	FunctionalTestCaseController#disassociateCase	@Validated @RequestBody DisassociateOtherCaseRequest request
+case-management	POST	/functional/case/test/has/associate/bug/page	用例管理-功能用例-关联其他用例-获取已关联的缺陷列表	FunctionalTestCaseController#getAssociateBugList	@Validated @RequestBody AssociateBugPageRequest request
+case-management	POST	/functional/case/test/has/associate/case/page	用例管理-功能用例-关联其他用例-获取已关联的用例列表	FunctionalTestCaseController#getAssociateOtherCaseList	@Validated @RequestBody FunctionalCaseTestRequest request
+case-management	POST	/functional/case/test/has/associate/plan/page	用例管理-功能用例-关联其他用例-获取已关联的测试计划列表	FunctionalTestCaseController#getAssociateOtherPlanList	@Validated @RequestBody AssociatePlanPageRequest request
+case-management	GET	/functional/case/test/plan/comment/{caseId}	用例管理-功能用例-测试计划-获取执行评论历史	FunctionalTestCaseController#getTestPlanCaseExecuteHistory	@PathVariable String caseId
+case-management	POST	/functional/case/trash/batch/delete	用例管理-功能用例-回收站-批量彻底删除用例	FunctionalCaseTrashController#batchDeleteCase	@Validated @RequestBody FunctionalCaseBatchRequest request
+case-management	POST	/functional/case/trash/batch/recover	用例管理-功能用例-回收站-批量恢复用例	FunctionalCaseTrashController#batchRecoverCase	@Validated @RequestBody FunctionalCaseBatchRequest request
+case-management	GET	/functional/case/trash/delete/{id}	用例管理-功能用例-回收站-彻底删除用例	FunctionalCaseTrashController#deleteCase	@PathVariable String id
+case-management	POST	/functional/case/trash/module/count	用例管理-功能用例-回收站-模块树统计用例数量	FunctionalCaseTrashController#moduleCount	@Validated @RequestBody FunctionalCasePageRequest request
+case-management	POST	/functional/case/trash/page	用例管理-功能用例-回收站-用例列表查询	FunctionalCaseTrashController#getFunctionalCasePage	@Validated @RequestBody FunctionalCasePageRequest request
+case-management	GET	/functional/case/trash/recover/{id}	用例管理-功能用例-回收站-恢复用例	FunctionalCaseTrashController#recoverCase	@PathVariable String id
+case-management	POST	/functional/case/update	用例管理-功能用例-更新用例	FunctionalCaseController#updateFunctionalCase	@Validated @RequestPart("request") FunctionalCaseEditRequest request, @RequestPart(value = "files", required = false) List<MultipartFile> files
+case-management	GET	/functional/case/version/{id}	用例管理-功能用例-版本信息(用例是否存在多版本)	FunctionalCaseController#getVersion	@PathVariable @NotBlank(message = "{functional_case.id.not_blank}") String id
+case-management	POST	/functional/mind/case/collection/list	测试集-功能用例-脑图用例跟根据测试集ID查询列表	FunctionalCaseMinderController#getCollectionFunctionalCaseMinderTree	@Validated @RequestBody FunctionalCaseCollectionMindRequest request
+case-management	POST	/functional/mind/case/edit	脑图保存	FunctionalCaseMinderController#editFunctionalCaseBatch	@Validated @RequestBody FunctionalCaseMinderEditRequest request
+case-management	POST	/functional/mind/case/list	用例管理-功能用例-脑图用例跟根据模块ID查询列表	FunctionalCaseMinderController#getFunctionalCaseMinderTree	@Validated @RequestBody FunctionalCaseMindRequest request
+case-management	POST	/functional/mind/case/plan/list	测试计划-功能用例-脑图用例跟根据模块ID查询列表	FunctionalCaseMinderController#getPlanFunctionalCaseMinderTree	@Validated @RequestBody FunctionalCasePlanMindRequest request
+case-management	POST	/functional/mind/case/review/list	用例管理-功能用例-脑图用例跟根据模块ID查询列表	FunctionalCaseMinderController#getReviewMindFunctionalCase	@Validated @RequestBody FunctionalCaseReviewMindRequest request
+case-management	POST	/functional/mind/case/tree	用例管理-功能用例-脑图-获取空白节点和模块的组合树	FunctionalCaseMinderController#getTree	@Validated @RequestBody FunctionalCaseMindTreeRequest request
+case-management	POST	/review/functional/case/download	用例管理-功能用例-附件/富文本(原图/文件)-文件下载	ReviewFunctionalCaseController#download	@Validated @RequestBody FunctionalCaseFileRequest request
+case-management	GET	/review/functional/case/download/file/{projectId}/{fileId}/{compressed}	用例管理-功能用例-预览上传的富文本里所需的文件资源原图	ReviewFunctionalCaseController#downloadImgById	@PathVariable String projectId, @PathVariable String fileId, @PathVariable boolean compressed
+case-management	GET	/review/functional/case/get/list/{reviewId}/{caseId}	用例管理-用例评审-评审功能用例-获取用例评审历史	ReviewFunctionalCaseController#getCaseReviewHistoryList	@PathVariable String reviewId, @PathVariable String caseId
+case-management	POST	/review/functional/case/preview	用例管理-用例评审-附件/富文本(原图/文件)-文件预览	ReviewFunctionalCaseController#preview	@Validated @RequestBody FunctionalCaseFileRequest request
+case-management	POST	/review/functional/case/save	用例管理-用例评审-评审功能用例-提交评审	ReviewFunctionalCaseController#saveReview	@Validated @RequestBody ReviewFunctionalCaseRequest request
+case-management	POST	/review/functional/case/upload/temp/file	用例管理-用例评审-上传富文本里所需的文件资源，并返回文件ID	ReviewFunctionalCaseController#upload	@RequestParam("file") MultipartFile file
+dashboard	POST	/dashboard/api_case_count	接口用例数量统计	DashboardController#projectApiCaseCount	@Validated @RequestBody DashboardFrontPageRequest request
+dashboard	POST	/dashboard/api_change	接口变更	DashboardController#getApiUpdatePage	@Validated @RequestBody DashboardFrontPageRequest request
+dashboard	POST	/dashboard/api_count	接口数量统计	DashboardController#projectApiCount	@Validated @RequestBody DashboardFrontPageRequest request
+dashboard	POST	/dashboard/associate_case_count	关联用例统计	DashboardController#projectAssociateCaseCount	@Validated @RequestBody DashboardFrontPageRequest request
+dashboard	POST	/dashboard/bug_count	缺陷数量统计	DashboardController#projectBugCount	@Validated @RequestBody DashboardFrontPageRequest request
+dashboard	POST	/dashboard/bug_handle_user	缺陷处理人统计	DashboardController#projectBugHandleUser	@Validated @RequestBody DashboardFrontPageRequest request
+dashboard	GET	/dashboard/bug_handle_user/list/{projectId}	获取缺陷处理人列表	DashboardController#getBugHandleUserList	@PathVariable String projectId
+dashboard	POST	/dashboard/case_count	用例数	DashboardController#projectCaseCount	@Validated @RequestBody DashboardFrontPageRequest request
+dashboard	POST	/dashboard/create_bug_by_me	我创建的缺陷	DashboardController#projectBugCountCreateByMe	@Validated @RequestBody DashboardFrontPageRequest request
+dashboard	POST	/dashboard/create_by_me	我创建的	DashboardController#createByMeCount	@Validated @RequestBody DashboardFrontPageRequest request
+dashboard	POST	/dashboard/handle_bug_by_me	待我处理的缺陷	DashboardController#projectBugCountHandleByMe	@Validated @RequestBody DashboardFrontPageRequest request
+dashboard	GET	/dashboard/header/columns-option/{projectId}	缺陷列表-获取表头状态选项	DashboardController#getHeaderOption	@PathVariable String projectId
+dashboard	GET	/dashboard/header/custom-field/{projectId}	缺陷列表-获取表头自定义字段集合	DashboardController#getHeaderFields	@PathVariable String projectId
+dashboard	POST	/dashboard/layout/edit/{organizationId}	编辑用户布局	DashboardController#editLayout	@PathVariable String organizationId, @RequestBody List<LayoutDTO> layoutDTO
+dashboard	GET	/dashboard/layout/get/{organizationId}	获取用户布局	DashboardController#getLayout	@PathVariable String organizationId
+dashboard	GET	/dashboard/member/get-project-member/option/{projectId}	获取项目成员列表	DashboardController#getMemberOption	@PathVariable String projectId, @Schema(description = "查询关键字，根据邮箱和用户名查询") @RequestParam(value = "keyword", required = false) String keyword
+dashboard	POST	/dashboard/my/api/page	我的-接口用例-列表分页查询	MyViewController#page	@Validated @RequestBody DashboardViewApiCaseTableRequest viewRequest
+dashboard	POST	/dashboard/my/bug/page	我的-缺陷-列表分页查询	MyViewController#page	@Validated @RequestBody DashboardViewTableRequest viewRequest
+dashboard	POST	/dashboard/my/functional/page	我的-测试用例-列表分页查询	MyViewController#getFunctionalCasePage	@Validated @RequestBody DashboardViewTableRequest viewRequest
+dashboard	POST	/dashboard/my/plan/page	我的-测试计划-列表分页查询	MyViewController#page	@Validated @RequestBody DashboardViewPlanTableRequest viewRequest
+dashboard	POST	/dashboard/my/plan/statistics	我的-测试计划-获取列表详情统计 {通过率, 执行进度}	MyViewController#selectTestPlanMetricById	@RequestBody List<String> ids
+dashboard	POST	/dashboard/my/review/page	我的-用例评审-列表分页查询	MyViewController#getCaseReviewPage	@Validated @RequestBody DashboardViewTableRequest viewRequest
+dashboard	POST	/dashboard/my/scenario/page	我的-接口场景-列表分页查询	MyViewController#getPage	@Validated @RequestBody DashboardViewTableRequest viewRequest
+dashboard	GET	/dashboard/plan/option/{projectId}	获取测试计划列表	DashboardController#getPlanOption	@PathVariable String projectId
+dashboard	POST	/dashboard/plan_legacy_bug	计划遗留bug统计	DashboardController#projectPlanLegacyBug	@Validated @RequestBody DashboardFrontPageRequest request
+dashboard	POST	/dashboard/plan_view	测试计划概览	DashboardController#projectPlanViewCount	@Validated @RequestBody DashboardFrontPageRequest request
+dashboard	POST	/dashboard/project_member_view	人员概览	DashboardController#projectMemberViewCount	@Validated @RequestBody DashboardFrontPageRequest request
+dashboard	POST	/dashboard/project_view	概览	DashboardController#projectViewCount	@Validated @RequestBody DashboardFrontPageRequest request
+dashboard	POST	/dashboard/review_case_count	用例评审数	DashboardController#projectReviewCaseCount	@Validated @RequestBody DashboardFrontPageRequest request
+dashboard	POST	/dashboard/reviewing_by_me	待我评审	DashboardController#getFunctionalCasePage	@Validated @RequestBody DashboardFrontPageRequest request
+dashboard	POST	/dashboard/scenario_count	场景数量统计	DashboardController#projectApiScenarioCount	@Validated @RequestBody DashboardFrontPageRequest request
+dashboard	POST	/dashboard/todo/bug/page	我的待办-缺陷-列表分页查询	ToDoController#bugPage	@Validated @RequestBody BugPageRequest request
+dashboard	POST	/dashboard/todo/plan/page	我的待办-测试计划-列表分页查询	ToDoController#planPage	@Validated @RequestBody TestPlanTableRequest request
+dashboard	POST	/dashboard/todo/plan/statistics	我的待办-测试计划-获取列表详情统计 {通过率, 执行进度}	ToDoController#selectTestPlanMetricById	@RequestBody List<String> ids
+dashboard	POST	/dashboard/todo/review/page	我的待办-用例评审-列表分页查询	ToDoController#reviewPage	@Validated @RequestBody CaseReviewPageRequest request
+project-management	POST	/fake/error/add	项目与权限-接口测试-新增误报规则	FakeErrorController#add	@Validated @RequestBody List<FakeErrorDTO> dto
+project-management	POST	/fake/error/delete	应用设置-接口测试-删除误报规则	FakeErrorController#delete	@Validated @RequestBody FakeErrorDelRequest request
+project-management	POST	/fake/error/list	项目与权限-接口测试-获取误报规则列表	FakeErrorController#list	@Validated @RequestBody FakeErrorRequest request
+project-management	POST	/fake/error/update	项目与权限-接口测试-编辑误报规则	FakeErrorController#update	@Validated @RequestBody List<FakeErrorDTO> requests
+project-management	POST	/fake/error/update/enable	项目与权限-接口测试-启用/禁用误报规则	FakeErrorController#updateEnable	@Validated @RequestBody FakeErrorStatusRequest request
+project-management	GET	/file/preview/compressed/{userId}/{fileId}	预览缩略图	FilePreviewController#compressedImg	@PathVariable String userId, @PathVariable String fileId
+project-management	GET	/file/preview/original/{userId}/{fileId}	预览原图	FilePreviewController#originalImg	@PathVariable String userId, @PathVariable String fileId
+project-management	GET	/notice/message/task/get/user/{projectId}	项目管理-消息管理-消息设置-获取用户列表	NoticeMessageTaskController#getUserList	@PathVariable String projectId, @Schema(description = "查询关键字，根据用户名查询") @RequestParam(value = "keyword", required = false) String keyword
+project-management	GET	/notice/message/task/get/{projectId}	项目管理-消息管理-消息设置-获取消息设置	NoticeMessageTaskController#getMessageList	@PathVariable String projectId
+project-management	POST	/notice/message/task/save	项目管理-消息管理-消息设置-保存消息设置	NoticeMessageTaskController#saveMessage	@Validated({Created.class, Updated.class}) @RequestBody MessageTaskRequest messageTaskRequest
+project-management	GET	/notice/message/template/detail/{projectId}	项目管理-消息管理-消息设置-查看消息模版详情	NoticeMessageTaskController#getTemplateDetail	@PathVariable String projectId, @Schema(description = "消息配置功能类型") @RequestParam(value = "taskType") String taskType, @Schema(description = "消息配置场景") @RequestParam(value = "event") String event, @Schema(description = "消息配置机器人id") @RequestParam(value = "robotId") String robotId
+project-management	GET	/notice/template/get/fields/{projectId}	项目管理-消息设置-模版设置-获取消息模版字段	NoticeTemplateController#getTemplateFields	@PathVariable String projectId, @Schema(description = "消息配置功能类型") @RequestParam(value = "taskType") String taskType
+project-management	POST	/project/application/api	接口测试-获取配置	ProjectApplicationController#getApi	@Validated @RequestBody ProjectApplicationRequest request
+project-management	GET	/project/application/api/resource/pool/{projectId}	接口测试-获取资源池列表	ProjectApplicationController#getApiPoolOptions	@PathVariable String projectId
+project-management	GET	/project/application/api/user/{projectId}	接口测试-获取审核人	ProjectApplicationController#getApiReviewerUser	@PathVariable String projectId
+project-management	POST	/project/application/bug	缺陷管理-获取配置	ProjectApplicationController#getBug	@Validated @RequestBody ProjectApplicationRequest request
+project-management	GET	/project/application/bug/platform/info/{pluginId}	缺陷管理-选择平台获取平台信息	ProjectApplicationController#getBugPlatformInfo	@PathVariable String pluginId
+project-management	GET	/project/application/bug/platform/{organizationId}	缺陷管理-获取平台下拉框列表	ProjectApplicationController#getBugPlatformOptions	@PathVariable String organizationId
+project-management	GET	/project/application/bug/sync/info/{projectId}	缺陷管理-获取同步缺陷信息	ProjectApplicationController#getBugConfigInfo	@PathVariable("projectId") String projectId
+project-management	POST	/project/application/case	用例管理-获取配置	ProjectApplicationController#getCase	@Validated @RequestBody ProjectApplicationRequest request
+project-management	GET	/project/application/case/platform/info/{pluginId}	用例管理-选择平台获取平台信息	ProjectApplicationController#getCasePlatformInfo	@PathVariable String pluginId
+project-management	GET	/project/application/case/platform/{organizationId}	用例管理-获取平台下拉框列表	ProjectApplicationController#getCasePlatformOptions	@PathVariable String organizationId
+project-management	GET	/project/application/case/related/info/{projectId}	用例管理-获取关联需求信息	ProjectApplicationController#getRelatedConfigInfo	@PathVariable("projectId") String projectId
+project-management	GET	/project/application/module-setting/{projectId}	获取菜单列表	ProjectApplicationController#getModuleSetting	@PathVariable String projectId
+project-management	POST	/project/application/task	任务中心-获取配置	ProjectApplicationController#getTask	@Validated @RequestBody ProjectApplicationRequest request
+project-management	POST	/project/application/test-plan	测试计划-获取配置	ProjectApplicationController#getTestPlan	@Validated @RequestBody ProjectApplicationRequest request
+project-management	POST	/project/application/update/api	接口测试-配置	ProjectApplicationController#updateApi	@Validated({Updated.class}) @RequestBody ProjectApplication application
+project-management	POST	/project/application/update/bug	缺陷管理-配置	ProjectApplicationController#updateBug	@Validated({Updated.class}) @RequestBody ProjectApplication application
+project-management	POST	/project/application/update/bug/sync/{projectId}	缺陷管理-同步缺陷配置	ProjectApplicationController#syncBugConfig	@PathVariable("projectId") String projectId, @RequestBody Map<String, Object> configs
+project-management	POST	/project/application/update/case	用例管理-配置	ProjectApplicationController#updateCase	@Validated({Updated.class}) @RequestBody ProjectApplication application
+project-management	POST	/project/application/update/case/related/{projectId}	用例管理-关联需求	ProjectApplicationController#updateRelated	@PathVariable("projectId") String projectId, @RequestBody Map<String, String> configs
+project-management	POST	/project/application/update/task	任务中心-配置	ProjectApplicationController#updateTask	@Validated({Updated.class}) @RequestBody ProjectApplication application
+project-management	POST	/project/application/update/test-plan	测试计划-配置	ProjectApplicationController#updateTestPlan	@Validated({Updated.class}) @RequestBody ProjectApplication application
+project-management	POST	/project/application/validate/{pluginId}	插件key校验	ProjectApplicationController#validateProjectConfig	@PathVariable("pluginId") String pluginId, @RequestBody Map configs
+project-management	POST	/project/custom/field/add	创建自定义字段	ProjectCustomFieldController#add	@Validated({Created.class}) @RequestBody CustomFieldUpdateRequest request
+project-management	GET	/project/custom/field/delete/{id}	删除自定义字段	ProjectCustomFieldController#delete	@PathVariable String id
+project-management	GET	/project/custom/field/get/{id}	获取自定义字段详情	ProjectCustomFieldController#get	@PathVariable String id
+project-management	GET	/project/custom/field/list/{projectId}/{scene}	获取自定义字段列表	ProjectCustomFieldController#list	@Schema(description = "项目ID", requiredMode = Schema.RequiredMode.REQUIRED) @PathVariable String projectId, @Schema(description = "模板的使用场景（FUNCTIONAL,BUG,API,UI,TEST_PLAN）", requiredMode = Schema.RequiredMode.REQUIRED) @PathVariable String scene
+project-management	POST	/project/custom/field/update	更新自定义字段	ProjectCustomFieldController#update	@Validated({Updated.class}) @RequestBody CustomFieldUpdateRequest request
+project-management	POST	/project/custom/func/add	项目管理-公共脚本-脚本添加	CustomFunctionController#add	@Validated @RequestBody CustomFunctionRequest request
+project-management	GET	/project/custom/func/columns-option/{projectId}	项目管理-公共脚本-请求头筛选相关选项	CustomFunctionController#getColumnsOption	@PathVariable String projectId
+project-management	GET	/project/custom/func/delete/{id}	项目管理-脚本删除	CustomFunctionController#delete	@PathVariable String id
+project-management	GET	/project/custom/func/detail/{id}	项目管理-公共脚本-脚本详情	CustomFunctionController#get	@PathVariable String id
+project-management	POST	/project/custom/func/history/page	项目管理-公共脚本-变更历史-列表	CustomFunctionController#page	@Validated @RequestBody OperationHistoryRequest request
+project-management	POST	/project/custom/func/page	项目管理-公共脚本-列表	CustomFunctionController#query	@Validated @RequestBody CustomFunctionPageRequest request
+project-management	POST	/project/custom/func/status	项目管理-公共脚本-脚本更新状态	CustomFunctionController#updateStatus	@Validated @RequestBody CustomFunctionUpdateRequest request
+project-management	POST	/project/custom/func/update	项目管理-公共脚本-脚本更新	CustomFunctionController#update	@Validated @RequestBody CustomFunctionUpdateRequest request
+project-management	POST	/project/environment/add	项目管理-环境-环境目录-新增	EnvironmentController#add	@Validated({Created.class}) @RequestPart(value = "request") EnvironmentRequest request, @RequestPart(value = "file", required = false) List<MultipartFile> sslFiles
+project-management	GET	/project/environment/database/driver-options/{organizationId}	项目管理-环境-数据库配置-数据库驱动选项	EnvironmentController#driverOptions	@PathVariable String organizationId
+project-management	POST	/project/environment/database/validate	项目管理-环境-数据库配置-校验	EnvironmentController#validate	@Validated @RequestBody DataSource databaseConfig
+project-management	GET	/project/environment/delete/{id}	项目管理-环境-环境目录-删除	EnvironmentController#delete	@PathVariable String id
+project-management	POST	/project/environment/edit/pos	项目管理-环境-环境目录-修改排序	EnvironmentController#editPos	@Validated @RequestBody PosRequest request
+project-management	POST	/project/environment/export	项目管理-环境-环境目录-导出	EnvironmentController#export	@Validated @RequestBody TableBatchProcessDTO request
+project-management	GET	/project/environment/get-options/{projectId}	项目管理-环境-环境目录-列表	EnvironmentController#list	@PathVariable String projectId
+project-management	GET	/project/environment/get/{id}	项目管理-环境-环境目录-详情	EnvironmentController#get	@PathVariable String id
+project-management	POST	/project/environment/group/add	项目管理-环境组-新增	EnvironmentGroupController#add	@Validated @RequestBody EnvironmentGroupRequest request
+project-management	GET	/project/environment/group/delete/{id}	项目管理-环境组-删除	EnvironmentGroupController#delete	@PathVariable String id
+project-management	POST	/project/environment/group/edit/pos	项目管理-环境-环境组-修改排序	EnvironmentGroupController#editPos	@Validated @RequestBody PosRequest request
+project-management	GET	/project/environment/group/get-project/{organizationId}	项目管理-环境组-获取项目	EnvironmentGroupController#getProject	@PathVariable String organizationId
+project-management	GET	/project/environment/group/get/{id}	项目管理-环境组-详情	EnvironmentGroupController#get	@PathVariable String id
+project-management	POST	/project/environment/group/list	项目管理-环境组-列表	EnvironmentGroupController#list	@RequestBody EnvironmentFilterRequest request
+project-management	POST	/project/environment/group/update	项目管理-环境组-修改	EnvironmentGroupController#update	@Validated @RequestBody EnvironmentGroupRequest request
+project-management	POST	/project/environment/import	项目管理-环境-环境目录-导入	EnvironmentController#create	@RequestPart(value = "request") EnvironmentImportRequest request, @RequestPart(value = "file", required = false) MultipartFile file
+project-management	POST	/project/environment/list	项目管理-环境-环境目录-列表	EnvironmentController#list	@Validated @RequestBody EnvironmentFilterRequest request
+project-management	GET	/project/environment/scripts/{projectId}	项目管理-环境-环境目录-接口插件前端配置脚本列表	EnvironmentController#getPluginScripts	@PathVariable String projectId
+project-management	POST	/project/environment/update	项目管理-环境-环境目录-修改	EnvironmentController#update	@Validated({Updated.class}) @RequestPart("request") EnvironmentRequest request, @RequestPart(value = "file", required = false) List<MultipartFile> sslFiles
+project-management	POST	/project/file-module/add	项目管理-文件管理-模块-添加模块	FileModuleController#add	@RequestBody @Validated FileModuleCreateRequest request
+project-management	GET	/project/file-module/delete/{deleteId}	项目管理-文件管理-模块-删除模块	FileModuleController#deleteNode	@PathVariable String deleteId
+project-management	POST	/project/file-module/move	项目管理-文件管理-模块-移动模块	FileModuleController#moveNode	@Validated @RequestBody NodeMoveRequest request
+project-management	GET	/project/file-module/tree/{projectId}	项目管理-文件管理-模块-查找模块	FileModuleController#getTree	@PathVariable String projectId
+project-management	POST	/project/file-module/update	项目管理-文件管理-模块-修改模块	FileModuleController#list	@RequestBody @Validated FileModuleUpdateRequest request
+project-management	POST	/project/file/association/delete	项目管理-文件管理-文件关联-取消文件和资源的关联	FileAssociationController#delete	@RequestBody @Validated FileAssociationDeleteRequest request
+project-management	GET	/project/file/association/list/{id}	项目管理-文件管理-文件关联-文件资源关联列表	FileAssociationController#getAssociationList	@PathVariable String id
+project-management	GET	/project/file/association/upgrade/{projectId}/{id}	项目管理-文件管理-文件关联-更新资源关联的文件到最新版本	FileAssociationController#upgrade	@PathVariable String projectId,@PathVariable String id
+project-management	POST	/project/file/batch-download	项目管理-文件管理-批量下载文件	FileManagementController#downloadBodyFiles	@Validated @RequestBody FileBatchProcessRequest request, HttpServletResponse httpServletResponse
+project-management	POST	/project/file/batch-move	项目管理-文件管理-批量移动文件	FileManagementController#batchMoveFiles	@Validated @RequestBody FileBatchMoveRequest request
+project-management	POST	/project/file/delete	项目管理-文件管理-删除文件	FileManagementController#delete	@Validated @RequestBody FileBatchProcessRequest request
+project-management	GET	/project/file/download/{id}	项目管理-文件管理-下载文件	FileManagementController#download	@PathVariable String id
+project-management	GET	/project/file/file-version/{fileId}	项目管理-文件管理-文件历史版本	FileManagementController#getFileVersion	@PathVariable String fileId
+project-management	GET	/project/file/get/{id}	项目管理-文件管理-查看文件详情	FileManagementController#page	@PathVariable String id
+project-management	GET	/project/file/jar-file-status/{fileId}/{enable}	项目管理-文件管理-Jar文件启用禁用操作	FileManagementController#changeJarFileStatus	@PathVariable String fileId, @PathVariable boolean enable
+project-management	POST	/project/file/module/count	项目管理-文件管理-表格分页查询文件	FileManagementController#moduleCount	@Validated @RequestBody FileMetadataTableRequest request
+project-management	POST	/project/file/page	项目管理-文件管理-表格分页查询文件	FileManagementController#page	@Validated @RequestBody FileMetadataTableRequest request
+project-management	POST	/project/file/re-upload	项目管理-文件管理-重新上传文件	FileManagementController#reUpload	@Validated @RequestPart("request") FileReUploadRequest request, @RequestPart(value = "file", required = false) MultipartFile uploadFile
+project-management	POST	/project/file/repository/add-file	项目管理-文件管理-存储库-添加文件	FileRepositoryController#addFile	@Validated @RequestBody RepositoryFileAddRequest request
+project-management	POST	/project/file/repository/add-repository	项目管理-文件管理-存储库-添加存储库	FileRepositoryController#add	@RequestBody @Validated FileRepositoryCreateRequest request
+project-management	POST	/project/file/repository/connect	项目管理-文件管理-存储库-测试存储库链接	FileRepositoryController#connect	@RequestBody @Validated FileRepositoryConnectRequest request
+project-management	GET	/project/file/repository/file-type/{projectId}	项目管理-文件管理-存储库-获取已存在的存储库文件类型	FileRepositoryController#getFileType	@PathVariable String projectId
+project-management	GET	/project/file/repository/info/{id}	项目管理-文件管理-存储库-存储库信息	FileRepositoryController#getRepositoryInfo	@PathVariable String id
+project-management	GET	/project/file/repository/list/{projectId}	项目管理-文件管理-存储库-存储库列表	FileRepositoryController#getTree	@PathVariable String projectId
+project-management	GET	/project/file/repository/pull-file/{id}	项目管理-文件管理-存储库-更新文件	FileRepositoryController#pullFile	@PathVariable String id
+project-management	POST	/project/file/repository/update-repository	项目管理-文件管理-存储库-修改存储库	FileRepositoryController#list	@RequestBody @Validated FileRepositoryUpdateRequest request
+project-management	GET	/project/file/type/{projectId}	项目管理-文件管理-获取已存在的文件类型	FileManagementController#getFileType	@PathVariable String projectId
+project-management	POST	/project/file/update	项目管理-文件管理-修改文件	FileManagementController#update	@Validated @RequestBody FileUpdateRequest request
+project-management	POST	/project/file/upload	项目管理-文件管理-上传文件	FileManagementController#upload	@Validated @RequestPart("request") FileUploadRequest request, @RequestPart(value = "file", required = false) MultipartFile uploadFile
+project-management	GET	/project/get-member/option/{projectId}	项目管理-获取成员下拉选项	ProjectController#getMemberOption	@PathVariable String projectId, @Schema(description = "查询关键字，根据邮箱和用户名查询") @RequestParam(value = "keyword", required = false) String keyword
+project-management	GET	/project/get/{id}	项目管理-基本信息	ProjectController#getProject	@PathVariable String id
+project-management	POST	/project/global/params/add	项目管理-环境-全局参数-新增	GlobalParamsController#add	@Validated({Created.class}) @RequestBody GlobalParamsRequest request
+project-management	GET	/project/global/params/export/{projectId}	项目管理-环境-全局参数-导出	GlobalParamsController#export	@PathVariable String projectId
+project-management	GET	/project/global/params/get/{projectId}	项目管理-环境-全局参数-详情	GlobalParamsController#get	@PathVariable String projectId
+project-management	POST	/project/global/params/import	项目管理-环境-全局参数-导入	GlobalParamsController#create	@RequestPart(value = "file", required = false) MultipartFile file
+project-management	POST	/project/global/params/update	项目管理-环境-全局参数-修改	GlobalParamsController#update	@Validated({Updated.class}) @RequestBody GlobalParamsRequest request
+project-management	GET	/project/has-permission/{id}	项目管理-获取当前用户是否有当前项目的权限	ProjectController#hasPermission	@PathVariable String id
+project-management	GET	/project/list/options/{organizationId}	根据组织ID获取所有有权限的项目	ProjectController#getUserProject	@PathVariable String organizationId
+project-management	GET	/project/list/options/{organizationId}/{module}	根据组织ID获取所有开启某个模块的所有有权限的项目	ProjectController#getUserProjectWidthModule	@PathVariable String organizationId, @PathVariable String module
+project-management	POST	/project/log/list	项目管理-日志--操作日志列表查询	ProjectLogController#projectLogList	@Validated @RequestBody ProOperationLogRequest request
+project-management	GET	/project/log/user/list/{projectId}	项目管理-日志-获取用户列表-支持远程搜索	ProjectLogController#getUserList	@PathVariable(value = "projectId") String projectId, @Schema(description = "查询关键字，根据邮箱和用户名查询") @RequestParam(value = "keyword", required = false) String keyword
+project-management	POST	/project/member/add	项目管理-成员-添加成员	ProjectMemberController#addMember	@RequestBody ProjectMemberAddRequest request
+project-management	POST	/project/member/add-role	项目管理-成员-批量添加至用户组	ProjectMemberController#addMemberRole	@RequestBody ProjectMemberAddRoleRequest request
+project-management	POST	/project/member/batch/remove	项目管理-成员-批量从项目移除	ProjectMemberController#batchRemove	@RequestBody ProjectMemberBatchDeleteRequest request
+project-management	GET	/project/member/comment/user-option/{projectId}	项目管理-成员-获取评论用户@下拉选项	ProjectMemberController#selectCommentUser	@PathVariable String projectId, @RequestParam(value = "keyword", required = false) String keyword
+project-management	GET	/project/member/get-member/option/{projectId}	项目管理-成员-获取成员下拉选项	ProjectMemberController#getMemberOption	@PathVariable String projectId, @Schema(description = "查询关键字，根据邮箱和用户名查询") @RequestParam(value = "keyword", required = false) String keyword
+project-management	GET	/project/member/get-role/option/{projectId}	项目管理-成员-获取用户组下拉选项	ProjectMemberController#getRoleOption	@PathVariable String projectId
+project-management	POST	/project/member/invite	系统设置-组织-成员-邀请用户注册	ProjectMemberController#invite	@Validated @RequestBody UserInviteRequest request
+project-management	POST	/project/member/list	项目管理-成员-列表查询	ProjectMemberController#listMember	@Validated @RequestBody ProjectMemberRequest request
+project-management	GET	/project/member/remove/{projectId}/{userId}	项目管理-成员-移除成员	ProjectMemberController#removeMember	@PathVariable String projectId, @PathVariable String userId
+project-management	POST	/project/member/update	项目管理-成员-编辑成员	ProjectMemberController#updateMember	@RequestBody ProjectMemberEditRequest request
+project-management	POST	/project/member/update-member	系统设置-系统-组织与项-项目-更新成员用户组	ProjectMemberController#updateProjectMemberRole	@RequestBody ProjectMemberEditRequest request
+project-management	GET	/project/pool-options/{type}/{projectId}	项目管理-获取项目下的资源池	ProjectController#getPoolOptions	@PathVariable String type, @PathVariable String projectId
+project-management	POST	/project/robot/add	项目管理-消息管理-新增机器人	ProjectRobotController#add	@Validated({Created.class}) @RequestBody ProjectRobotDTO projectRobotDTO
+project-management	GET	/project/robot/delete/{id}	项目管理-消息管理-删除机器人	ProjectRobotController#delete	@PathVariable(value = "id") String id
+project-management	GET	/project/robot/enable/{id}	项目管理-消息管理-启禁用机器人	ProjectRobotController#enable	@PathVariable(value = "id") String id
+project-management	GET	/project/robot/get/{id}	项目管理-消息管理-获取机器人详情	ProjectRobotController#getDetail	@PathVariable(value = "id") String id
+project-management	GET	/project/robot/list/{projectId}	项目管理-消息管理-获取机器人列表	ProjectRobotController#listResourcePools	@PathVariable(value = "projectId") String projectId
+project-management	POST	/project/robot/update	项目管理-消息管理-更新机器人	ProjectRobotController#update	@Validated({Updated.class}) @RequestBody ProjectRobotDTO projectRobotDTO
+project-management	GET	/project/status/flow/setting/get/{projectId}/{scene}	项目管理-模板-状态流设置-获取状态流设置	ProjectStatusFlowSettingController#getStatusFlowSetting	@Schema(description = "组织ID", requiredMode = Schema.RequiredMode.REQUIRED) @PathVariable String projectId, @Schema(description = "模板的使用场景（FUNCTIONAL,BUG,API,UI,TEST_PLAN）", requiredMode = Schema.RequiredMode.REQUIRED) @PathVariable String scene
+project-management	POST	/project/status/flow/setting/status/add	项目管理-模板-状态流设置-添加状态项	ProjectStatusFlowSettingController#addStatusItem	@Validated @RequestBody StatusItemAddRequest request
+project-management	POST	/project/status/flow/setting/status/definition/update	项目管理-模板-状态流设置-设置状态定义，即起始状态，结束状态	ProjectStatusFlowSettingController#updateStatusDefinition	@Validated @RequestBody StatusDefinitionUpdateRequest request
+project-management	GET	/project/status/flow/setting/status/delete/{id}	项目管理-模板-状态流设置-删除状态项	ProjectStatusFlowSettingController#deleteStatusItem	@PathVariable String id
+project-management	POST	/project/status/flow/setting/status/flow/update	项目管理-模板-状态流设置-设置状态流转	ProjectStatusFlowSettingController#updateStatusFlow	@Validated @RequestBody StatusFlowUpdateRequest request
+project-management	POST	/project/status/flow/setting/status/sort/{projectId}/{scene}	系统设置-组织-状态流设置-状态项排序	ProjectStatusFlowSettingController#sortStatusItem	@PathVariable String projectId, @PathVariable String scene, @RequestBody @NotEmpty List<String> statusIds
+project-management	POST	/project/status/flow/setting/status/update	项目管理-模板-状态流设置-修改状态项	ProjectStatusFlowSettingController#updateStatusItem	@Validated @RequestBody StatusItemUpdateRequest request
+project-management	POST	/project/switch	切换项目	ProjectController#switchProject	@RequestBody ProjectSwitchRequest request
+project-management	POST	/project/task-center/exec-task/batch-delete	项目-任务中心-用例执行任务-批量删除任务	ProjectTaskHubController#batchDeleteTask	@Validated @RequestBody TableBatchProcessDTO request
+project-management	POST	/project/task-center/exec-task/batch-stop	项目-任务中心-用例执行任务-批量停止任务	ProjectTaskHubController#batchStopTask	@Validated @RequestBody TableBatchProcessDTO request
+project-management	POST	/project/task-center/exec-task/batch/page	项目-任务中心-用例执行任务-批量任务列表	ProjectTaskHubController#batchTaskList	@Validated @RequestBody BatchExecTaskPageRequest request
+project-management	GET	/project/task-center/exec-task/delete/{id}	项目-任务中心-用例执行任务-删除任务	ProjectTaskHubController#deleteTask	@PathVariable String id
+project-management	POST	/project/task-center/exec-task/item/batch-stop	项目-任务中心-用例任务详情-批量停止任务	ProjectTaskHubController#batchStopTaskItem	@Validated @RequestBody TaskHubItemBatchRequest request
+project-management	POST	/project/task-center/exec-task/item/order	系统-任务中心-用例执行任务-获取任务项的排队信息	ProjectTaskHubController#getTaskItemOrder	@RequestBody List<String> taskIdItemIds
+project-management	POST	/project/task-center/exec-task/item/page	项目-任务中心-用例执行任务详情列表	ProjectTaskHubController#itemPageList	@Validated @RequestBody TaskHubItemRequest request
+project-management	GET	/project/task-center/exec-task/item/stop/{id}	项目-任务中心-用例任务详情-停止任务	ProjectTaskHubController#stopTaskItem	@PathVariable String id
+project-management	POST	/project/task-center/exec-task/page	项目-任务中心-执行任务列表	ProjectTaskHubController#projectList	@Validated @RequestBody BasePageRequest request
+project-management	GET	/project/task-center/exec-task/rerun/{id}	项目-任务中心-用例执行任务-重跑任务	ProjectTaskHubController#rerunTask	@PathVariable String id
+project-management	POST	/project/task-center/exec-task/statistics	项目-任务中心-获取任务统计{通过率}接口	ProjectTaskHubController#calculateRate	@RequestBody List<String> ids
+project-management	GET	/project/task-center/exec-task/stop/{id}	项目-任务中心-用例执行任务-停止任务	ProjectTaskHubController#stopTask	@PathVariable String id
+project-management	GET	/project/task-center/resource-pool/options	项目-任务中心-获取资源池下拉选项	ProjectTaskHubController#getUserProject	-
+project-management	POST	/project/task-center/schedule/batch-disable	项目-任务中心-后台任务-批量关闭	ProjectTaskHubController#batchDisable	@Validated @RequestBody TableBatchProcessDTO request
+project-management	POST	/project/task-center/schedule/batch-enable	项目-任务中心-后台任务-批量开启	ProjectTaskHubController#batchEnable	@Validated @RequestBody TableBatchProcessDTO request
+project-management	GET	/project/task-center/schedule/delete/{id}	项目-任务中心-系统后台任务-删除	ProjectTaskHubController#deleteScheduleTask	@PathVariable String id
+project-management	POST	/project/task-center/schedule/page	项目-任务中心-后台执行任务列表	ProjectTaskHubController#scheduleList	@Validated @RequestBody BasePageRequest request
+project-management	GET	/project/task-center/schedule/switch/{id}	项目-任务中心-后台任务开启关闭	ProjectTaskHubController#enable	@PathVariable String id
+project-management	POST	/project/task-center/schedule/update-cron	项目-任务中心-后台任务更新cron表达式	ProjectTaskHubController#updateValue	@Validated @RequestBody ScheduleRequest request
+project-management	POST	/project/template/add	创建模版	ProjectTemplateController#add	@Validated({Created.class}) @RequestBody TemplateUpdateRequest request
+project-management	GET	/project/template/delete/{id}	删除模版	ProjectTemplateController#delete	@PathVariable String id
+project-management	GET	/project/template/enable/config/{projectId}	是否启用组织模版	ProjectTemplateController#getProjectTemplateEnableConfig	@PathVariable String projectId
+project-management	GET	/project/template/get/{id}	获取模版详情	ProjectTemplateController#get	@PathVariable String id
+project-management	GET	/project/template/img/preview/{projectId}/{fileId}/{compressed}	富文本图片-预览	ProjectTemplateController#previewImg	@PathVariable String projectId, @PathVariable String fileId, @Schema(description = "是否是压缩图片") @PathVariable("compressed") boolean compressed
+project-management	GET	/project/template/list/{projectId}/{scene}	获取模版列表	ProjectTemplateController#list	@Schema(description = "项目ID", requiredMode = Schema.RequiredMode.REQUIRED) @PathVariable String projectId, @Schema(description = "模板的使用场景（FUNCTIONAL,BUG,API,UI,TEST_PLAN）", requiredMode = Schema.RequiredMode.REQUIRED) @PathVariable String scene
+project-management	GET	/project/template/set-default/{projectId}/{id}	设置默认模板	ProjectTemplateController#setDefaultTemplate	@PathVariable String projectId, @PathVariable String id
+project-management	POST	/project/template/update	更新模版	ProjectTemplateController#update	@Validated({Updated.class}) @RequestBody TemplateUpdateRequest request
+project-management	POST	/project/template/upload/temp/img	上传富文本图片，并返回文件ID	ProjectTemplateController#upload	@RequestParam("file") MultipartFile file
+project-management	POST	/project/update	项目管理-更新项目	ProjectController#updateProject	@RequestBody @Validated({Updated.class}) ProjectRequest request
+project-management	POST	/user/role/project/add	项目管理-项目与权限-用户组-添加用户组	ProjectUserRoleController#add	@Validated({Created.class}) @RequestBody ProjectUserRoleEditRequest request
+project-management	POST	/user/role/project/add-member	项目管理-项目与权限-用户组-添加用户组成员	ProjectUserRoleController#addMember	@Validated @RequestBody ProjectUserRoleMemberEditRequest request
+project-management	GET	/user/role/project/delete/{id}	项目管理-项目与权限-用户组-删除用户组	ProjectUserRoleController#delete	@PathVariable String id
+project-management	GET	/user/role/project/get-member/option/{projectId}/{roleId}	项目管理-项目与权限-用户组-获取成员下拉选项	ProjectUserRoleController#getMember	@PathVariable String projectId, @PathVariable String roleId, @Schema(description = "查询关键字，根据邮箱和用户名查询") @RequestParam(required = false) String keyword
+project-management	POST	/user/role/project/list	项目管理-项目与权限-用户组-获取用户组列表	ProjectUserRoleController#list	@Validated @RequestBody ProjectUserRoleRequest request
+project-management	POST	/user/role/project/list-member	项目管理-项目与权限-用户组-获取成员列表	ProjectUserRoleController#listMember	@Validated @RequestBody ProjectUserRoleMemberRequest request
+project-management	GET	/user/role/project/permission/setting/{id}	项目管理-项目与权限-用户组-获取用户组对应的权限配置	ProjectUserRoleController#getPermissionSetting	@PathVariable String id
+project-management	POST	/user/role/project/permission/update	项目管理-项目与权限-用户组-修改用户组对应的权限配置	ProjectUserRoleController#updatePermissionSetting	@Validated @RequestBody PermissionSettingUpdateRequest request
+project-management	POST	/user/role/project/remove-member	项目管理-项目与权限-用户组-删除用户组成员	ProjectUserRoleController#removeMember	@Validated @RequestBody ProjectUserRoleMemberEditRequest request
+project-management	POST	/user/role/project/update	项目管理-项目与权限-用户组-修改用户组	ProjectUserRoleController#update	@Validated({Updated.class}) @RequestBody ProjectUserRoleEditRequest request
+system-setting	GET	/ai/config/delete/{id}	删除模型	SystemAIConfigController#delModelInformation	@PathVariable String id
+system-setting	POST	/ai/config/edit-source	系统设置-编辑模型设置	SystemAIConfigController#editModuleConfig	@Validated @RequestBody AiModelSourceDTO aiModelSourceDTO
+system-setting	GET	/ai/config/get/{id}	获取模型信息	SystemAIConfigController#getModelInformation	@PathVariable String id
+system-setting	POST	/ai/config/source/list	系统设置-查看模型集合	SystemAIConfigController#getModelSourceList	@Validated @RequestBody AiModelSourceRequest aiModelSourceRequest
+system-setting	GET	/ai/config/source/name/list	系统设置-查看模型名称集合	SystemAIConfigController#getModelSourceNameList	-
+system-setting	POST	/ai/conversation/add	添加对话	AiConversationController#add	@Validated @RequestBody AIChatRequest request
+system-setting	POST	/ai/conversation/chat	聊天	AiConversationController#chat	@Validated @RequestBody AIChatRequest request
+system-setting	GET	/ai/conversation/chat/list/{conversationId}	对话内容列表	AiConversationController#chatList	@PathVariable String conversationId
+system-setting	GET	/ai/conversation/delete/{conversationId}	删除对话	AiConversationController#delete	@PathVariable String conversationId
+system-setting	GET	/ai/conversation/list	对话列表	AiConversationController#list	-
+system-setting	POST	/ai/conversation/update	修改对话标题	AiConversationController#add	@Validated @RequestBody AIConversationUpdateRequest request
+system-setting	GET	/base-display/get/icon	首页-获取icon图片	BaseDisplayController#getIcon	-
+system-setting	GET	/base-display/get/login-image	首页-获取loginImage图片	BaseDisplayController#getLoginImage	-
+system-setting	GET	/base-display/get/login-logo	首页-获取loginLogo图片	BaseDisplayController#getLoginLogo	-
+system-setting	GET	/base-display/get/logo-platform	首页-获取logoPlatform图片	BaseDisplayController#getLogoPlatform	-
+system-setting	GET	/get-key	获取公钥	LoginController#getKey	-
+system-setting	GET	/is-login	是否登录	LoginController#isLogin	HttpServletResponse response
+system-setting	POST	/license/add	添加有效的License	LicenseController#addLicense	@RequestBody TextNode licenseCode
+system-setting	GET	/license/validate	license校验	LicenseController#validate	-
+system-setting	POST	/login	登录	LoginController#login	@Validated @RequestBody LoginRequest request
+system-setting	POST	/notification/count	消息中心-获取消息中心消息具体类型具体状态的数量	NotificationController#countNotification	@RequestBody NotificationRequest notificationRequest
+system-setting	POST	/notification/list/all/page	消息中心-获取消息中心所有消息列表	NotificationController#listNotification	@Validated @RequestBody NotificationRequest notificationRequest
+system-setting	GET	/notification/read/all	消息中心-将消息中心所有信息设置为已读消息	NotificationController#readAll	@RequestParam(value = "resourceType", required = false) String resourceType
+system-setting	GET	/notification/read/{id}	消息中心-将消息设置为已读	NotificationController#read	@PathVariable long id
+system-setting	GET	/notification/un-read/{projectId}	消息中心-获取未读的消息	NotificationController#getUnRead	@PathVariable(value = "projectId") String projectId
+system-setting	GET	/operation/log/get/options	系统设置-系统-日志-获取组织/项目级联下拉框选项	OperationLogController#getOptions	-
+system-setting	POST	/operation/log/list	系统设置-系统-日志-系统操作日志列表查询	OperationLogController#list	@Validated @RequestBody SystemOperationLogRequest request
+system-setting	GET	/operation/log/user/list	系统设置-系统-日志-系统日志页面，获取用户列表	OperationLogController#getUserList	@Schema(description = "查询关键字，根据邮箱和用户名查询") @RequestParam(value = "keyword", required = false) String keyword
+system-setting	POST	/organization/add-member	系统设置-组织-成员-添加组织成员	OrganizationController#addMemberByList	@Validated @RequestBody OrganizationMemberExtendRequest organizationMemberExtendRequest
+system-setting	POST	/organization/custom/field/add	创建自定义字段	OrganizationCustomFieldController#add	@Validated({Created.class}) @RequestBody CustomFieldUpdateRequest request
+system-setting	GET	/organization/custom/field/delete/{id}	删除自定义字段	OrganizationCustomFieldController#delete	@PathVariable String id
+system-setting	GET	/organization/custom/field/get/{id}	获取自定义字段详情	OrganizationCustomFieldController#get	@PathVariable String id
+system-setting	GET	/organization/custom/field/list/{organizationId}/{scene}	获取自定义字段列表	OrganizationCustomFieldController#list	@Schema(description = "组织ID", requiredMode = Schema.RequiredMode.REQUIRED) @PathVariable String organizationId, @Schema(description = "模板的使用场景（FUNCTIONAL,BUG,API,UI,TEST_PLAN）", requiredMode = Schema.RequiredMode.REQUIRED) @PathVariable String scene
+system-setting	POST	/organization/custom/field/update	更新自定义字段	OrganizationCustomFieldController#update	@Validated({Updated.class}) @RequestBody CustomFieldUpdateRequest request
+system-setting	GET	/organization/log/get/options/{organizationId}	系统设置-组织-日志-获取项目级联下拉框选项	OrganizationLogController#getOrganizationOptions	@PathVariable(value = "organizationId") String organizationId
+system-setting	POST	/organization/log/list	系统设置-组织-日志-组织菜单下操作日志列表查询	OrganizationLogController#organizationLogList	@Validated @RequestBody OrgOperationLogRequest request
+system-setting	GET	/organization/log/user/list/{organizationId}	系统设置-组织-日志-获取用户列表	OrganizationLogController#getLogUserList	@PathVariable(value = "organizationId") String organizationId, @Schema(description = "查询关键字，根据邮箱和用户名查询") @RequestParam(value = "keyword", required = false) String keyword
+system-setting	POST	/organization/member/list	系统设置-组织-成员-获取组织成员列表	OrganizationController#getMemberList	@Validated @RequestBody OrganizationRequest organizationRequest
+system-setting	GET	/organization/not-exist/user/list/{organizationId}	系统设置-组织-成员-获取不在当前组织的所有用户	OrganizationController#getUserList	@PathVariable(value = "organizationId") String organizationId, @Schema(description = "查询关键字，根据用户名查询", requiredMode = Schema.RequiredMode.REQUIRED) @RequestParam(value = "keyword", required = false) String keyword
+system-setting	POST	/organization/project/add	系统设置-组织-项目-创建项目	OrganizationProjectController#addProject	@RequestBody @Validated({Created.class}) AddProjectRequest request
+system-setting	POST	/organization/project/add-member	系统设置-组织-成员-添加组织成员至项目	OrganizationController#addMemberToProject	@Validated @RequestBody OrgMemberExtendProjectRequest orgMemberExtendProjectRequest
+system-setting	POST	/organization/project/add-members	系统设置-组织-项目-添加成员	OrganizationProjectController#addProjectMember	@Validated @RequestBody ProjectAddMemberRequest request
+system-setting	GET	/organization/project/delete/{id}	系统设置-组织-项目-删除	OrganizationProjectController#deleteProject	@PathVariable String id
+system-setting	GET	/organization/project/disable/{id}	系统设置-组织-项目-禁用	OrganizationProjectController#disable	@PathVariable String id
+system-setting	GET	/organization/project/enable/{id}	系统设置-组织-项目-启用	OrganizationProjectController#enable	@PathVariable String id
+system-setting	GET	/organization/project/get/{id}	系统设置-组织-项目-根据ID获取项目信息	OrganizationProjectController#getProject	@PathVariable @NotBlank String id
+system-setting	GET	/organization/project/list/{organizationId}	系统设置-组织-成员-获取当前组织下的所有项目	OrganizationController#getProjectList	@PathVariable(value = "organizationId") String organizationId, @Schema(description = "查询关键字，根据项目名查询", requiredMode = Schema.RequiredMode.REQUIRED) @RequestParam(value = "keyword", required = false) String keyword
+system-setting	POST	/organization/project/member-list	系统设置-组织-项目-成员列表	OrganizationProjectController#getProjectMember	@Validated @RequestBody ProjectMemberRequest request
+system-setting	POST	/organization/project/page	系统设置-组织-项目-获取项目列表	OrganizationProjectController#getProjectList	@Validated @RequestBody OrganizationProjectRequest request
+system-setting	POST	/organization/project/pool-options	系统设置-组织-项目-获取资源池下拉选项	OrganizationProjectController#getProjectOptions	@Validated @RequestBody ProjectPoolRequest request
+system-setting	GET	/organization/project/remove-member/{projectId}/{userId}	系统设置-组织-项目-移除成员	OrganizationProjectController#removeProjectMember	@PathVariable String projectId, @PathVariable String userId
+system-setting	POST	/organization/project/rename	系统设置-组织-项目-修改项目名称	OrganizationProjectController#rename	@RequestBody @Validated({Updated.class}) UpdateProjectNameRequest request
+system-setting	GET	/organization/project/revoke/{id}	系统设置-组织-项目-撤销删除	OrganizationProjectController#revokeProject	@PathVariable String id
+system-setting	POST	/organization/project/update	系统设置-组织-项目-编辑	OrganizationProjectController#updateProject	@RequestBody @Validated({Updated.class}) UpdateProjectRequest request
+system-setting	GET	/organization/project/user-admin-list/{organizationId}	系统设置-组织-项目-获取项目管理员下拉选项	OrganizationProjectController#getUserAdminList	@PathVariable String organizationId, @Schema(description = "查询关键字，根据邮箱和用户名查询") @RequestParam(value = "keyword", required = false) String keyword
+system-setting	POST	/organization/project/user-list	系统设置-组织-项目-分页获取成员列表	OrganizationProjectController#getMemberList	@Validated @RequestBody ProjectUserRequest request
+system-setting	GET	/organization/project/user-member-list/{organizationId}/{projectId}	系统设置-组织-项目-获取成员列表	OrganizationProjectController#getUserMemberList	@PathVariable String organizationId, @PathVariable String projectId, @Schema(description = "查询关键字，根据邮箱和用户名查询") @RequestParam(value = "keyword", required = false) String keyword
+system-setting	GET	/organization/remove-member/{organizationId}/{userId}	系统设置-组织-成员-删除组织成员	OrganizationController#removeMember	@PathVariable String organizationId, @PathVariable String userId
+system-setting	POST	/organization/role/update-member	系统设置-组织-成员-添加组织成员至用户组	OrganizationController#addMemberRole	@Validated @RequestBody OrganizationMemberExtendRequest organizationMemberExtendRequest
+system-setting	GET	/organization/status/flow/setting/get/{organizationId}/{scene}	系统设置-组织-状态流设置-获取状态流设置	OrganizationStatusFlowSettingController#getStatusFlowSetting	@Schema(description = "组织ID", requiredMode = Schema.RequiredMode.REQUIRED) @PathVariable String organizationId, @Schema(description = "模板的使用场景（FUNCTIONAL,BUG,API,UI,TEST_PLAN）", requiredMode = Schema.RequiredMode.REQUIRED) @PathVariable String scene
+system-setting	POST	/organization/status/flow/setting/status/add	系统设置-组织-状态流设置-添加状态项	OrganizationStatusFlowSettingController#addStatusItem	@Validated @RequestBody StatusItemAddRequest request
+system-setting	POST	/organization/status/flow/setting/status/definition/update	系统设置-组织-状态流设置-设置状态定义，即起始状态，结束状态	OrganizationStatusFlowSettingController#updateStatusDefinition	@Validated @RequestBody StatusDefinitionUpdateRequest request
+system-setting	GET	/organization/status/flow/setting/status/delete/{id}	系统设置-组织-状态流设置-删除状态项	OrganizationStatusFlowSettingController#deleteStatusItem	@PathVariable String id
+system-setting	POST	/organization/status/flow/setting/status/flow/update	系统设置-组织-状态流设置-设置状态流转	OrganizationStatusFlowSettingController#updateStatusFlow	@Validated @RequestBody StatusFlowUpdateRequest request
+system-setting	POST	/organization/status/flow/setting/status/sort/{organizationId}/{scene}	系统设置-组织-状态流设置-状态项排序	OrganizationStatusFlowSettingController#sortStatusItem	@PathVariable String organizationId, @PathVariable String scene, @RequestBody @NotEmpty List<String> statusIds
+system-setting	POST	/organization/status/flow/setting/status/update	系统设置-组织-状态流设置-修改状态项	OrganizationStatusFlowSettingController#updateStatusItem	@Validated @RequestBody StatusItemUpdateRequest request
+system-setting	POST	/organization/task-center/exec-task/batch-delete	组织-任务中心-用例执行任务-批量删除任务	OrganizationTaskHubController#batchDeleteTask	@Validated @RequestBody TableBatchProcessDTO request
+system-setting	POST	/organization/task-center/exec-task/batch-stop	组织-任务中心-用例执行任务-批量停止任务	OrganizationTaskHubController#batchStopTask	@Validated @RequestBody TableBatchProcessDTO request
+system-setting	POST	/organization/task-center/exec-task/batch/page	组织-任务中心-用例执行任务-批量任务列表	OrganizationTaskHubController#batchTaskList	@Validated @RequestBody BatchExecTaskPageRequest request
+system-setting	GET	/organization/task-center/exec-task/delete/{id}	组织-任务中心-用例执行任务-删除任务	OrganizationTaskHubController#deleteTask	@PathVariable String id
+system-setting	POST	/organization/task-center/exec-task/item/batch-stop	组织-任务中心-用例任务详情-批量停止任务	OrganizationTaskHubController#batchStopTaskItem	@Validated @RequestBody TaskHubItemBatchRequest request
+system-setting	POST	/organization/task-center/exec-task/item/order	系统-任务中心-用例执行任务-获取任务项的排队信息	OrganizationTaskHubController#getTaskItemOrder	@RequestBody List<String> taskIdItemIds
+system-setting	POST	/organization/task-center/exec-task/item/page	组织-任务中心-用例执行任务详情列表	OrganizationTaskHubController#itemPageList	@Validated @RequestBody TaskHubItemRequest request
+system-setting	GET	/organization/task-center/exec-task/item/stop/{id}	组织-任务中心-用例任务详情-停止任务	OrganizationTaskHubController#stopTaskItem	@PathVariable String id
+system-setting	POST	/organization/task-center/exec-task/page	组织-任务中心-执行任务列表	OrganizationTaskHubController#projectList	@Validated @RequestBody BasePageRequest request
+system-setting	GET	/organization/task-center/exec-task/rerun/{id}	组织-任务中心-用例执行任务-重跑任务	OrganizationTaskHubController#rerunTask	@PathVariable String id
+system-setting	POST	/organization/task-center/exec-task/statistics	组织-任务中心-获取任务统计{通过率}接口	OrganizationTaskHubController#calculateRate	@RequestBody List<String> ids
+system-setting	GET	/organization/task-center/exec-task/stop/{id}	组织-任务中心-用例执行任务-停止任务	OrganizationTaskHubController#stopTask	@PathVariable String id
+system-setting	GET	/organization/task-center/project/options	系统-任务中心-获取组织下全部项目下拉选项	OrganizationTaskHubController#getOrgProject	-
+system-setting	GET	/organization/task-center/resource-pool/options	组织-任务中心-获取资源池下拉选项	OrganizationTaskHubController#getUserProject	-
+system-setting	POST	/organization/task-center/schedule/batch-disable	组织-任务中心-后台任务-批量关闭	OrganizationTaskHubController#batchDisable	@Validated @RequestBody TableBatchProcessDTO request
+system-setting	POST	/organization/task-center/schedule/batch-enable	组织-任务中心-后台任务-批量开启	OrganizationTaskHubController#batchEnable	@Validated @RequestBody TableBatchProcessDTO request
+system-setting	GET	/organization/task-center/schedule/delete/{id}	组织-任务中心-系统后台任务-删除	OrganizationTaskHubController#deleteScheduleTask	@PathVariable String id
+system-setting	POST	/organization/task-center/schedule/page	组织-任务中心-后台执行任务列表	OrganizationTaskHubController#scheduleList	@Validated @RequestBody BasePageRequest request
+system-setting	GET	/organization/task-center/schedule/switch/{id}	组织-任务中心-后台任务开启关闭	OrganizationTaskHubController#enable	@PathVariable String id
+system-setting	POST	/organization/task-center/schedule/update-cron	组织-任务中心-后台任务更新cron表达式	OrganizationTaskHubController#updateValue	@Validated @RequestBody ScheduleRequest request
+system-setting	POST	/organization/template/add	创建模版	OrganizationTemplateController#add	@Validated({Created.class}) @RequestBody TemplateUpdateRequest request
+system-setting	GET	/organization/template/delete/{id}	删除模版	OrganizationTemplateController#delete	@PathVariable String id
+system-setting	GET	/organization/template/disable/{organizationId}/{scene}	关闭组织模板，开启项目模板	OrganizationTemplateController#disableOrganizationTemplate	@PathVariable String organizationId, @PathVariable String scene
+system-setting	GET	/organization/template/enable/config/{organizationId}	是否启用组织模版	OrganizationTemplateController#getOrganizationTemplateEnableConfig	@PathVariable String organizationId
+system-setting	GET	/organization/template/get/{id}	获取模版详情	OrganizationTemplateController#get	@PathVariable String id
+system-setting	GET	/organization/template/img/preview/{organizationId}/{fileId}/{compressed}	富文本图片-预览	OrganizationTemplateController#previewImg	@PathVariable String organizationId, @PathVariable String fileId, @Schema(description = "查看压缩图片", requiredMode = Schema.RequiredMode.REQUIRED) @PathVariable("compressed") boolean compressed
+system-setting	GET	/organization/template/list/{organizationId}/{scene}	获取模版列表	OrganizationTemplateController#list	@Schema(description = "组织ID", requiredMode = Schema.RequiredMode.REQUIRED) @PathVariable String organizationId, @Schema(description = "模板的使用场景（FUNCTIONAL,BUG,API,UI,TEST_PLAN）", requiredMode = Schema.RequiredMode.REQUIRED) @PathVariable String scene
+system-setting	POST	/organization/template/update	更新模版	OrganizationTemplateController#update	@Validated({Updated.class}) @RequestBody TemplateUpdateRequest request
+system-setting	POST	/organization/template/upload/temp/img	上传富文本图片，并返回文件ID	OrganizationTemplateController#upload	@RequestParam("file") MultipartFile file
+system-setting	POST	/organization/update-member	系统设置-组织-成员-更新用户	OrganizationController#updateMember	@Validated @RequestBody OrganizationMemberUpdateRequest organizationMemberExtendRequest
+system-setting	POST	/organization/user/invite	系统设置-组织-成员-邀请用户注册	OrganizationController#invite	@Validated @RequestBody UserInviteRequest request
+system-setting	GET	/organization/user/role/list/{organizationId}	系统设置-组织-成员-获取当前组织下的所有自定义用户组以及组织级别的用户组	OrganizationController#getUserRoleList	@PathVariable(value = "organizationId") String organizationId
+system-setting	GET	/personal/get/{id}	个人中心-获取信息	PersonalCenterController#getInformation	@PathVariable String id
+system-setting	GET	/personal/model/delete/{id}	删除模型	PersonalCenterController#delModelInformation	@PathVariable String id
+system-setting	POST	/personal/model/edit-source	系统设置-编辑模型设置	PersonalCenterController#editModuleConfig	@Validated @RequestBody AiModelSourceDTO aiModelSourceDTO
+system-setting	GET	/personal/model/get/{id}	获取模型信息	PersonalCenterController#getModelInformation	@PathVariable String id
+system-setting	POST	/personal/model/source/list	系统设置-查看模型集合	PersonalCenterController#getModelSourceList	@Validated @RequestBody AiModelSourceRequest aiModelSourceRequest
+system-setting	POST	/personal/update-info	个人中心-修改信息	PersonalCenterController#updateUser	@Validated @RequestBody PersonalUpdateRequest request
+system-setting	POST	/personal/update-locale	个人中心-修改信息	PersonalCenterController#updateLocale	@Validated @RequestBody PersonalLocaleRequest request
+system-setting	POST	/personal/update-password	个人中心-修改密码	PersonalCenterController#updateUser	@Validated @RequestBody PersonalUpdatePasswordRequest request
+system-setting	POST	/plugin/add	系统设置-系统-插件管理-创建插件	PluginController#add	@Validated({Created.class}) @RequestPart(value = "request") PluginUpdateRequest request, @RequestPart(value = "file") MultipartFile file
+system-setting	GET	/plugin/delete/{id}	系统设置-系统-插件管理-删除插件	PluginController#delete	@PathVariable String id
+system-setting	GET	/plugin/image/{pluginId}	系统设置-系统-插件管理-获取插件的图片资源	PluginController#getPluginImg	@Schema(description = "插件ID", requiredMode = Schema.RequiredMode.REQUIRED) @PathVariable("pluginId") String pluginId, @Schema(description = "图片路径", requiredMode = Schema.RequiredMode.REQUIRED) @RequestParam("imagePath") String imagePath, HttpServletResponse response
+system-setting	GET	/plugin/list	系统设置-系统-插件管理-获取插件列表	PluginController#list	-
+system-setting	POST	/plugin/options	获取插件下拉选项	PluginController#getPluginOptions	@RequestBody PlatformOptionRequest request
+system-setting	GET	/plugin/script/get/{pluginId}/{scriptId}	系统设置-系统-插件管理-获取插件对应表单的脚本内容	PluginController#getScript	@PathVariable String pluginId, @PathVariable String scriptId
+system-setting	POST	/plugin/update	系统设置-系统-插件管理-更新插件	PluginController#update	@Validated({Updated.class}) @RequestBody PluginUpdateRequest request
+system-setting	POST	/service/integration/add	系统设置-组织-服务集成-创建服务集成	ServiceIntegrationController#add	@Validated({Created.class}) @RequestBody ServiceIntegrationUpdateRequest request
+system-setting	GET	/service/integration/delete/{id}	系统设置-组织-服务集成-删除服务集成	ServiceIntegrationController#delete	@PathVariable String id
+system-setting	GET	/service/integration/list/{organizationId}	系统设置-组织-服务集成-获取服务集成列表	ServiceIntegrationController#list	@PathVariable String organizationId
+system-setting	GET	/service/integration/script/{pluginId}	系统设置-组织-服务集成-获取前端配置脚本	ServiceIntegrationController#getPluginScript	@PathVariable String pluginId
+system-setting	POST	/service/integration/update	系统设置-组织-服务集成-更新服务集成	ServiceIntegrationController#update	@Validated({Updated.class}) @RequestBody ServiceIntegrationUpdateRequest request
+system-setting	GET	/service/integration/validate/{id}	系统设置-组织-服务集成-校验服务集成信息	ServiceIntegrationController#validate	@PathVariable String id
+system-setting	POST	/service/integration/validate/{pluginId}/{orgId}	系统设置-组织-服务集成-校验服务集成信息	ServiceIntegrationController#validate	@PathVariable String pluginId, @PathVariable String orgId, @Validated({Updated.class}) @RequestBody @NotEmpty @Schema(description = "配置的表单键值对", requiredMode = Schema.RequiredMode.REQUIRED) HashMap<String, String> serviceIntegrationInfo
+system-setting	GET	/signout	退出登录	LoginController#logout	-
+system-setting	POST	/system/organization/add-member	系统设置-系统-组织与项目-组织-添加组织成员	SystemOrganizationController#addMember	@Validated @RequestBody OrganizationMemberRequest request
+system-setting	GET	/system/organization/default	系统设置-系统-组织与项目-组织-获取系统默认组织	SystemOrganizationController#getDefault	-
+system-setting	GET	/system/organization/delete/{id}	系统设置-系统-组织与项目-组织-删除组织	SystemOrganizationController#delete	@PathVariable String id
+system-setting	GET	/system/organization/disable/{id}	系统设置-系统-组织与项目-组织-结束组织	SystemOrganizationController#disable	@PathVariable String id
+system-setting	GET	/system/organization/enable/{id}	系统设置-系统-组织与项目-组织-启用组织	SystemOrganizationController#enable	@PathVariable String id
+system-setting	GET	/system/organization/get-option/{sourceId}	系统设置-系统-组织与项目-获取成员下拉选项	SystemOrganizationController#getMemberOption	@PathVariable String sourceId, @Schema(description = "查询关键字，根据邮箱和用户名查询") @RequestParam(value = "keyword", required = false) String keyword
+system-setting	POST	/system/organization/list	系统设置-系统-组织与项目-组织-获取组织列表	SystemOrganizationController#list	@Validated @RequestBody OrganizationRequest request
+system-setting	POST	/system/organization/list-member	系统设置-系统-组织与项目-组织-获取组织成员列表	SystemOrganizationController#listMember	@Validated @RequestBody OrganizationRequest request
+system-setting	POST	/system/organization/list-project	系统设置-系统-组织与项目-组织-获取组织下的项目列表	SystemOrganizationController#listProject	@Validated @RequestBody OrganizationProjectRequest request
+system-setting	POST	/system/organization/member-list	系统设置-系统-组织与项目-获取添加成员列表	SystemOrganizationController#getMemberOptionList	@Validated @RequestBody MemberRequest request
+system-setting	POST	/system/organization/option/all	系统设置-系统-组织与项目-组织-获取系统所有组织下拉选项	SystemOrganizationController#listAll	-
+system-setting	GET	/system/organization/recover/{id}	系统设置-系统-组织与项目-组织-恢复组织	SystemOrganizationController#recover	@PathVariable String id
+system-setting	GET	/system/organization/remove-member/{organizationId}/{userId}	系统设置-系统-组织与项目-组织-删除组织成员	SystemOrganizationController#removeMember	@PathVariable String organizationId, @PathVariable String userId
+system-setting	POST	/system/organization/rename	系统设置-系统-组织与项目-组织-修改组织名称	SystemOrganizationController#rename	@Validated({Updated.class}) @RequestBody OrganizationNameEditRequest organizationEditRequest
+system-setting	GET	/system/organization/total	系统设置-系统-组织与项目-组织-获取组织和项目总数	SystemOrganizationController#getTotal	@RequestParam(value = "organizationId", required = false) String organizationId
+system-setting	POST	/system/organization/update	系统设置-系统-组织与项目-组织-修改组织	SystemOrganizationController#update	@Validated({Updated.class}) @RequestBody OrganizationEditRequest organizationEditRequest
+system-setting	POST	/system/organization/update-member	系统设置-系统-组织与项目-组织-成员-更新成员用户组	SystemOrganizationController#updateMember	@Validated @RequestBody OrganizationMemberUpdateRequest organizationMemberExtendRequest
+system-setting	POST	/system/parameter/edit/clean-config	系统设置-系统-系统参数-内存清理-保存	SystemParameterController#editLogConfig	@RequestBody List<SystemParameter> systemParameter
+system-setting	POST	/system/parameter/edit/email-info	系统设置-系统-系统参数-基本设置-邮件设置-保存邮件信息	SystemParameterController#editEMailInfo	@Validated @RequestBody List<SystemParameter> systemParameter
+system-setting	POST	/system/parameter/edit/upload-config	系统设置-系统-系统参数-基本设置-文件限制-保存	SystemParameterController#editUploadConfigInfo	@Validated @RequestBody List<SystemParameter> systemParameter
+system-setting	GET	/system/parameter/get/api-concurrent-config	系统设置-系统-系统参数-单接口任务并发数-获取	SystemParameterController#getApiConcurrentConfig	-
+system-setting	GET	/system/parameter/get/base-info	系统设置-系统-系统参数-基本设置-基本信息-获取	SystemParameterController#getBaseInfo	-
+system-setting	GET	/system/parameter/get/clean-config	系统设置-系统-系统参数-基本设置-内存清理-获取	SystemParameterController#getLogConfigInfo	-
+system-setting	GET	/system/parameter/get/email-info	系统设置-系统-系统参数-基本设置-邮件设置-获取邮件信息	SystemParameterController#getEmailInfo	-
+system-setting	POST	/system/parameter/save/base-info	系统设置-系统-系统参数-基础设置-基本信息-保存	SystemParameterController#saveBaseParameter	@Validated @RequestBody List<SystemParameter> systemParameter
+system-setting	GET	/system/parameter/save/base-url	系统设置-系统-系统参数-默认站点替换接口	SystemParameterController#saveBaseurl	@RequestParam("baseUrl") String baseUrl
+system-setting	POST	/system/parameter/test/email	系统设置-系统-系统参数-基本设置-邮件设置-测试连接	SystemParameterController#testEmailConnection	@RequestBody HashMap<String, String> hashMap
+system-setting	POST	/system/project/add	系统设置-系统-组织与项目-项目-创建项目	SystemProjectController#addProject	@RequestBody @Validated({Created.class}) AddProjectRequest request
+system-setting	POST	/system/project/add-member	系统设置-系统-组织与项目-项目-添加成员	SystemProjectController#addProjectMember	@Validated @RequestBody ProjectAddMemberRequest request
+system-setting	GET	/system/project/delete/{id}	系统设置-系统-组织与项目-项目-删除	SystemProjectController#deleteProject	@PathVariable String id
+system-setting	GET	/system/project/disable/{id}	系统设置-系统-组织与项目-项目-禁用	SystemProjectController#disable	@PathVariable String id
+system-setting	GET	/system/project/enable/{id}	系统设置-系统-组织与项目-项目-启用	SystemProjectController#enable	@PathVariable String id
+system-setting	GET	/system/project/get/{id}	系统设置-系统-组织与项目-项目-根据ID获取项目信息	SystemProjectController#getProject	@PathVariable @NotBlank String id
+system-setting	GET	/system/project/list	系统设置-系统-组织与项目-项目-获取所有项目	SystemProjectController#getProjectList	@Schema(description = "查询关键字，根据项目名查询", requiredMode = Schema.RequiredMode.REQUIRED) @RequestParam(value = "keyword", required = false) String keyword
+system-setting	POST	/system/project/member-list	系统设置-系统-组织与项目-项目-成员列表	SystemProjectController#getProjectMember	@Validated @RequestBody ProjectMemberRequest request
+system-setting	POST	/system/project/page	系统设置-系统-组织与项目-项目-获取项目列表	SystemProjectController#getProjectList	@Validated @RequestBody ProjectRequest request
+system-setting	POST	/system/project/pool-options	系统设置-系统-组织与项目-项目-获取资源池下拉选项	SystemProjectController#getProjectOptions	@Validated @RequestBody ProjectPoolRequest request
+system-setting	GET	/system/project/remove-member/{projectId}/{userId}	系统设置-系统-组织与项目-项目-移除成员	SystemProjectController#removeProjectMember	@PathVariable String projectId, @PathVariable String userId
+system-setting	POST	/system/project/rename	系统设置-系统-组织与项目-项目-修改项目名称	SystemProjectController#rename	@RequestBody @Validated({Updated.class}) UpdateProjectNameRequest request
+system-setting	GET	/system/project/revoke/{id}	系统设置-系统-组织与项目-项目-撤销删除	SystemProjectController#revokeProject	@PathVariable String id
+system-setting	POST	/system/project/update	系统设置-系统-组织与项目-项目-编辑	SystemProjectController#updateProject	@RequestBody @Validated({Updated.class}) UpdateProjectRequest request
+system-setting	GET	/system/project/user-list	系统设置-系统-组织与项目-项目-系统-组织及项目, 获取管理员下拉选项	SystemProjectController#getUserList	@Schema(description = "查询关键字，根据邮箱和用户名查询") @RequestParam(value = "keyword", required = false) String keyword
+system-setting	POST	/system/task-center/exec-task/batch-delete	系统-任务中心-用例执行任务-批量删除任务	SystemTaskHubController#batchDeleteTask	@Validated @RequestBody TableBatchProcessDTO request
+system-setting	POST	/system/task-center/exec-task/batch-stop	系统-任务中心-用例执行任务-批量停止任务	SystemTaskHubController#batchStopTask	@Validated @RequestBody TableBatchProcessDTO request
+system-setting	POST	/system/task-center/exec-task/batch/page	组织-任务中心-用例执行任务-批量任务列表	SystemTaskHubController#batchTaskList	@Validated @RequestBody BatchExecTaskPageRequest request
+system-setting	GET	/system/task-center/exec-task/delete/{id}	系统-任务中心-用例执行任务-删除任务	SystemTaskHubController#deleteTask	@PathVariable String id
+system-setting	POST	/system/task-center/exec-task/item/batch-stop	系统-任务中心-用例任务详情-批量停止任务	SystemTaskHubController#batchStopTaskItem	@Validated @RequestBody TaskHubItemBatchRequest request
+system-setting	POST	/system/task-center/exec-task/item/order	系统-任务中心-用例执行任务-获取任务项的排队信息	SystemTaskHubController#getTaskItemOrder	@RequestBody List<String> taskIdItemIds
+system-setting	POST	/system/task-center/exec-task/item/page	系统-任务中心-用例执行任务详情列表	SystemTaskHubController#itemPageList	@Validated @RequestBody TaskHubItemRequest request
+system-setting	GET	/system/task-center/exec-task/item/stop/{id}	系统-任务中心-用例任务详情-停止任务	SystemTaskHubController#stopTaskItem	@PathVariable String id
+system-setting	POST	/system/task-center/exec-task/page	系统-任务中心-执行任务列表	SystemTaskHubController#execTaskList	@Validated @RequestBody BasePageRequest request
+system-setting	GET	/system/task-center/exec-task/rerun/{id}	系统-任务中心-用例执行任务-重跑任务	SystemTaskHubController#rerunTask	@PathVariable String id
+system-setting	POST	/system/task-center/exec-task/statistics	系统-任务中心-获取任务统计{通过率}接口	SystemTaskHubController#calculateRate	@RequestBody List<String> ids
+system-setting	GET	/system/task-center/exec-task/stop/{id}	系统-任务中心-用例执行任务-停止任务	SystemTaskHubController#stopTask	@PathVariable String id
+system-setting	GET	/system/task-center/organization/options	系统-任务中心-获取全部组织下拉选项	SystemTaskHubController#getAllOrganization	-
+system-setting	GET	/system/task-center/project/options	系统-任务中心-获取全部项目下拉选项	SystemTaskHubController#getAllProject	-
+system-setting	GET	/system/task-center/resource-pool/options	系统-任务中心-获取资源池下拉选项	SystemTaskHubController#getUserProject	-
+system-setting	POST	/system/task-center/resource-pool/status	任务详情节点状态接口	SystemTaskHubController#resourcePoolStatus	@RequestBody List<String> ids
+system-setting	POST	/system/task-center/schedule/batch-disable	系统-任务中心-后台任务-批量关闭	SystemTaskHubController#batchDisable	@Validated @RequestBody TableBatchProcessDTO request
+system-setting	POST	/system/task-center/schedule/batch-enable	系统-任务中心-后台任务-批量开启	SystemTaskHubController#batchEnable	@Validated @RequestBody TableBatchProcessDTO request
+system-setting	GET	/system/task-center/schedule/delete/{id}	系统-任务中心-系统后台任务-删除	SystemTaskHubController#deleteScheduleTask	@PathVariable String id
+system-setting	POST	/system/task-center/schedule/page	系统-任务中心-后台执行任务列表	SystemTaskHubController#scheduleList	@Validated @RequestBody BasePageRequest request
+system-setting	GET	/system/task-center/schedule/switch/{id}	系统-任务中心-后台任务开启关闭	SystemTaskHubController#enable	@PathVariable String id
+system-setting	POST	/system/task-center/schedule/update-cron	系统-任务中心-后台任务更新cron表达式	SystemTaskHubController#updateValue	@Validated @RequestBody ScheduleRequest request
+system-setting	POST	/system/user/add	系统设置-系统-用户-添加用户	UserController#addUser	@Validated({Created.class}) @RequestBody UserBatchCreateRequest userCreateDTO
+system-setting	POST	/system/user/add-org-member	系统设置-系统-用户-批量添加用户到组织	UserController#addMember	@Validated @RequestBody UserRoleBatchRelationRequest userRoleBatchRelationRequest
+system-setting	POST	/system/user/add-project-member	系统设置-系统-用户-批量添加用户到项目	UserController#addProjectMember	@Validated @RequestBody UserRoleBatchRelationRequest userRoleBatchRelationRequest
+system-setting	POST	/system/user/add/batch/user-role	系统设置-系统-用户-批量添加用户到多个用户组中	UserController#batchAddUserGroupRole	@Validated({Created.class}) @RequestBody UserRoleBatchRelationRequest request
+system-setting	GET	/system/user/check-invite/{inviteId}	系统设置-系统-用户-用户接受注册邀请并创建账户	UserController#checkInviteNum	@PathVariable String inviteId
+system-setting	POST	/system/user/delete	系统设置-系统-用户-删除用户	UserController#deleteUser	@Validated @RequestBody TableBatchProcessDTO request
+system-setting	GET	/system/user/get/global/system/role	系统设置-系统-用户-查找系统级用户组	UserController#getGlobalSystemRole	-
+system-setting	GET	/system/user/get/organization	系统设置-系统-用户-用户批量操作-查找组织	UserController#getOrganization	-
+system-setting	GET	/system/user/get/project	系统设置-系统-用户-用户批量操作-查找项目	UserController#getProject	-
+system-setting	GET	/system/user/get/{keyword}	通过email或id查找用户	UserController#getUser	@PathVariable String keyword
+system-setting	POST	/system/user/import	系统设置-系统-用户-导入用户	UserController#importUser	@RequestPart(value = "file", required = false) MultipartFile excelFile
+system-setting	POST	/system/user/invite	系统设置-系统-用户-邀请用户注册	UserController#invite	@Validated @RequestBody UserInviteRequest request
+system-setting	POST	/system/user/page	系统设置-系统-用户-分页查找用户	UserController#list	@Validated @RequestBody BasePageRequest request
+system-setting	POST	/system/user/register-by-invite	系统设置-系统-用户-用户接受注册邀请并创建账户	UserController#registerByInvite	@Validated @RequestBody UserRegisterRequest request
+system-setting	POST	/system/user/reset/password	系统设置-系统-用户-重置用户密码	UserController#resetPassword	@Validated @RequestBody TableBatchProcessDTO request
+system-setting	POST	/system/user/update	系统设置-系统-用户-修改用户	UserController#updateUser	@Validated({Updated.class}) @RequestBody UserEditRequest request
+system-setting	POST	/system/user/update/enable	系统设置-系统-用户-启用/禁用用户	UserController#updateUserEnable	@Validated @RequestBody UserChangeEnableRequest request
+system-setting	GET	/system/version/current	获取当前系统版本	SystemVersionController#getVersion	-
+system-setting	GET	/system/version/package-type	获取当前系统类型	SystemVersionController#getPackageType	-
+system-setting	GET	/task/center/org/real/total	组织-任务中心-实时任务总数	TaskCenterController#orgRealTotal	-
+system-setting	POST	/task/center/org/schedule/batch-disable	组织-任务中心-定时任务批量关闭	TaskCenterController#batchOrgDisable	@Validated @RequestBody TaskCenterScheduleBatchRequest request
+system-setting	POST	/task/center/org/schedule/batch-enable	组织-任务中心-定时任务批量开启	TaskCenterController#batchOrgEnable	@Validated @RequestBody TaskCenterScheduleBatchRequest request
+system-setting	GET	/task/center/org/schedule/delete/{moduleType}/{id}	组织-任务中心-删除定时任务	TaskCenterController#deleteOrg	@PathVariable String moduleType, @PathVariable String id
+system-setting	POST	/task/center/org/schedule/page	组织-任务中心-定时任务列表	TaskCenterController#orgScheduleList	@Validated @RequestBody TaskCenterSchedulePageRequest request
+system-setting	GET	/task/center/org/schedule/switch/{moduleType}/{id}	组织-任务中心-定时任务开启关闭	TaskCenterController#enableOrg	@PathVariable String moduleType, @PathVariable String id
+system-setting	GET	/task/center/org/schedule/total	组织-任务中心-定时任务总数	TaskCenterController#orgScheduleTotal	-
+system-setting	POST	/task/center/org/schedule/update/{moduleType}/{id}	组织-任务中心-修改定时任务	TaskCenterController#updateOrg	@PathVariable String moduleType, @PathVariable String id, @RequestBody Object cron
+system-setting	GET	/task/center/project/real/total	项目-任务中心-实时任务总数	TaskCenterController#projectRealTotal	-
+system-setting	POST	/task/center/project/schedule/batch-disable	项目-任务中心-定时任务批量关闭	TaskCenterController#batchProjectDisable	@Validated @RequestBody TaskCenterScheduleBatchRequest request
+system-setting	POST	/task/center/project/schedule/batch-enable	项目-任务中心-定时任务批量开启	TaskCenterController#batchProjectEnable	@Validated @RequestBody TaskCenterScheduleBatchRequest request
+system-setting	GET	/task/center/project/schedule/delete/{moduleType}/{id}	项目-任务中心-删除定时任务	TaskCenterController#deleteProject	@PathVariable String moduleType, @PathVariable String id
+system-setting	POST	/task/center/project/schedule/page	项目-任务中心-定时任务列表	TaskCenterController#projectScheduleList	@Validated @RequestBody TaskCenterSchedulePageRequest request
+system-setting	GET	/task/center/project/schedule/switch/{moduleType}/{id}	项目-任务中心-定时任务开启关闭	TaskCenterController#enableProject	@PathVariable String moduleType, @PathVariable String id
+system-setting	GET	/task/center/project/schedule/total	项目-任务中心-定时任务总数	TaskCenterController#projectScheduleTotal	-
+system-setting	POST	/task/center/project/schedule/update/{moduleType}/{id}	项目-任务中心-修改定时任务	TaskCenterController#updateProject	@PathVariable String moduleType, @PathVariable String id, @RequestBody Object cron
+system-setting	GET	/task/center/system/real/total	系统-任务中心-实时任务总数	TaskCenterController#systemRealTotal	-
+system-setting	POST	/task/center/system/schedule/batch-disable	系统-任务中心-定时任务批量关闭	TaskCenterController#batchDisable	@Validated @RequestBody TaskCenterScheduleBatchRequest request
+system-setting	POST	/task/center/system/schedule/batch-enable	系统-任务中心-定时任务批量开启	TaskCenterController#batchEnable	@Validated @RequestBody TaskCenterScheduleBatchRequest request
+system-setting	GET	/task/center/system/schedule/delete/{moduleType}/{id}	系统-任务中心-删除定时任务	TaskCenterController#delete	@PathVariable String moduleType, @PathVariable String id
+system-setting	POST	/task/center/system/schedule/page	系统-任务中心-定时任务列表	TaskCenterController#systemScheduleList	@Validated @RequestBody TaskCenterSchedulePageRequest request
+system-setting	GET	/task/center/system/schedule/switch/{moduleType}/{id}	系统-任务中心-定时任务开启关闭	TaskCenterController#enable	@PathVariable String moduleType, @PathVariable String id
+system-setting	GET	/task/center/system/schedule/total	系统-任务中心-定时任务总数	TaskCenterController#systemScheduleTotal	-
+system-setting	POST	/task/center/system/schedule/update/{moduleType}/{id}	系统-任务中心-修改定时任务	TaskCenterController#updateSystem	@PathVariable String moduleType, @PathVariable String id, @RequestBody Object cron
+system-setting	POST	/test/resource/pool/capacity/detail	系统-资源池-查看资源池容量内存详细	TestResourcePoolController#getTestResourcePoolCapacityDetail	@Validated @RequestBody TestResourcePoolCapacityRequest request
+system-setting	POST	/test/resource/pool/capacity/task/list	系统-资源池-查看资源池节点任务列表	TestResourcePoolController#getCaseTaskItemList	@Validated @RequestBody TestResourcePoolCapacityRequest request
+system-setting	GET	/test/resource/pool/detail/{poolId}	系统-资源池-查看资源池详细	TestResourcePoolController#getTestResourcePoolDetail	@PathVariable(value = "poolId") String testResourcePoolId
+system-setting	POST	/test/resource/pool/page	系统设置-系统-资源池-获取资源池列表	TestResourcePoolController#listResourcePools	@Validated @RequestBody QueryResourcePoolRequest request
+system-setting	POST	/test/resource/pool/update	系统设置-系统-资源池-更新资源池	TestResourcePoolController#updateTestResourcePool	@Validated({Updated.class}) @RequestBody TestResourcePoolRequest request
+system-setting	POST	/user-view/{viewType}/add	新增视图	UserViewController#add	@Validated @RequestBody UserViewAddRequest request, @PathVariable String viewType
+system-setting	GET	/user-view/{viewType}/delete/{id}	删除视图	UserViewController#delete	@PathVariable String id, @PathVariable String viewType
+system-setting	GET	/user-view/{viewType}/get/{id}	视图详情	UserViewController#get	@PathVariable String id, @PathVariable String viewType
+system-setting	GET	/user-view/{viewType}/grouped/list	视图列表	UserViewController#groupedList	@RequestParam String scopeId, @PathVariable String viewType
+system-setting	GET	/user-view/{viewType}/list	视图列表	UserViewController#list	@RequestParam String scopeId, @PathVariable String viewType
+system-setting	POST	/user-view/{viewType}/update	编辑视图	UserViewController#update	@Validated @RequestBody UserViewUpdateRequest request, @PathVariable String viewType
+system-setting	GET	/user/api/key/add	系统设置-个人中心-我的设置-Api Keys-生成Api Keys	UserApiKeysController#add	-
+system-setting	GET	/user/api/key/delete/{id}	系统设置-个人中心-我的设置-Api Keys-删除Api Keys	UserApiKeysController#delete	@PathVariable String id
+system-setting	GET	/user/api/key/disable/{id}	系统设置-个人中心-我的设置-Api Keys-关闭Api Keys	UserApiKeysController#disabledUserKey	@PathVariable String id
+system-setting	GET	/user/api/key/enable/{id}	系统设置-个人中心-我的设置-Api Keys-开启Api Keys	UserApiKeysController#enable	@PathVariable String id
+system-setting	GET	/user/api/key/list	系统设置-个人中心-我的设置-Api Keys-获取Api Keys列表	UserApiKeysController#getUserKeysInfo	-
+system-setting	POST	/user/api/key/update	系统设置-个人中心-我的设置-Api Keys-修改Api Keys	UserApiKeysController#update	@Validated @RequestBody UserKeyDTO request
+system-setting	GET	/user/api/key/validate	系统设置-个人中心-我的设置-Api Keys-验证Api Keys	UserApiKeysController#validate	ServletRequest request
+system-setting	POST	/user/local/config/add	系统设置-个人中心-我的设置-本地执行-添加本地执行	UserLocalConfigController#add	@Validated @RequestBody UserLocalConfigAddRequest request
+system-setting	GET	/user/local/config/default-locale		UserLocalConfigController#defaultLocale	-
+system-setting	GET	/user/local/config/disable/{id}	系统设置-个人中心-我的设置-本地执行-禁用本地执行	UserLocalConfigController#disable	@PathVariable String id
+system-setting	GET	/user/local/config/enable/{id}	系统设置-个人中心-我的设置-本地执行-启用本地执行	UserLocalConfigController#enable	@PathVariable String id
+system-setting	GET	/user/local/config/get	系统设置-个人中心-我的设置-本地执行-获取本地执行	UserLocalConfigController#get	-
+system-setting	POST	/user/local/config/update	系统设置-个人中心-我的设置-本地执行-更新本地执行	UserLocalConfigController#update	@Validated @RequestBody UserLocalConfigUpdateRequest request
+system-setting	GET	/user/platform/account/info	系统设置-个人中心-获取三方平台账号信息(插件信息)	UserPlatformAccountController#getAccountInfoList	-
+system-setting	GET	/user/platform/get/{orgId}	系统设置-个人中心-获取个人三方平台账号	UserPlatformAccountController#get	@PathVariable String orgId
+system-setting	POST	/user/platform/save	系统设置-个人中心-保存三方平台账号(这里的应该是插件信息加账号值)	UserPlatformAccountController#save	@RequestBody Map<String, Object> platformInfo
+system-setting	GET	/user/platform/switch-option	个人中心-三方平台-组织下拉选项	UserPlatformAccountController#getSwitchOption	-
+system-setting	POST	/user/platform/validate/{pluginId}/{orgId}	系统设置-个人中心-校验用户集成信息	UserPlatformAccountController#validate	@PathVariable String pluginId, @PathVariable String orgId, @RequestBody @NotEmpty @Schema(description = "用户配置集成信息", requiredMode = Schema.RequiredMode.REQUIRED) Map<String, String> userPlatformConfig
+system-setting	POST	/user/role/global/add	系统设置-系统-用户组-添加自定义全局用户组	GlobalUserRoleController#add	@Validated({Created.class}) @RequestBody UserRoleUpdateRequest request
+system-setting	GET	/user/role/global/delete/{id}	系统设置-系统-用户组-删除自定义全局用户组	GlobalUserRoleController#delete	@PathVariable String id
+system-setting	GET	/user/role/global/list	系统设置-系统-用户组-获取全局用户组列表	GlobalUserRoleController#list	-
+system-setting	GET	/user/role/global/permission/setting/{id}	系统设置-系统-用户组-获取全局用户组对应的权限配置	GlobalUserRoleController#getPermissionSetting	@PathVariable String id
+system-setting	POST	/user/role/global/permission/update	系统设置-系统-用户组-编辑全局用户组对应的权限配置	GlobalUserRoleController#updatePermissionSetting	@Validated @RequestBody PermissionSettingUpdateRequest request
+system-setting	POST	/user/role/global/update	系统设置-系统-用户组-更新自定义全局用户组	GlobalUserRoleController#update	@Validated({Updated.class}) @RequestBody UserRoleUpdateRequest request
+system-setting	POST	/user/role/organization/add	系统设置-组织-用户组-添加用户组	OrganizationUserRoleController#add	@Validated({Created.class}) @RequestBody OrganizationUserRoleEditRequest request
+system-setting	POST	/user/role/organization/add-member	系统设置-组织-用户组-添加用户组成员	OrganizationUserRoleController#addMember	@Validated @RequestBody OrganizationUserRoleMemberEditRequest request
+system-setting	GET	/user/role/organization/delete/{id}	系统设置-组织-用户组-删除用户组	OrganizationUserRoleController#delete	@PathVariable String id
+system-setting	GET	/user/role/organization/get-member/option/{organizationId}/{roleId}	系统设置-组织-用户组-获取成员下拉选项	OrganizationUserRoleController#getMember	@PathVariable String organizationId, @PathVariable String roleId, @Schema(description = "查询关键字，根据邮箱和用户名查询") @RequestParam(required = false) String keyword
+system-setting	POST	/user/role/organization/list-member	系统设置-组织-用户组-获取成员列表	OrganizationUserRoleController#listMember	@Validated @RequestBody OrganizationUserRoleMemberRequest request
+system-setting	GET	/user/role/organization/list/{organizationId}	系统设置-组织-用户组-获取用户组列表	OrganizationUserRoleController#list	@PathVariable String organizationId
+system-setting	GET	/user/role/organization/permission/setting/{id}	系统设置-组织-用户组-获取用户组对应的权限配置	OrganizationUserRoleController#getPermissionSetting	@PathVariable String id
+system-setting	POST	/user/role/organization/permission/update	系统设置-组织-用户组-修改用户组对应的权限配置	OrganizationUserRoleController#updatePermissionSetting	@Validated @RequestBody PermissionSettingUpdateRequest request
+system-setting	POST	/user/role/organization/remove-member	系统设置-组织-用户组-删除用户组成员	OrganizationUserRoleController#removeMember	@Validated @RequestBody OrganizationUserRoleMemberEditRequest request
+system-setting	POST	/user/role/organization/update	系统设置-组织-用户组-修改用户组	OrganizationUserRoleController#update	@Validated({Updated.class}) @RequestBody OrganizationUserRoleEditRequest request
+system-setting	POST	/user/role/relation/global/add	系统设置-系统-用户组-用户关联关系-创建全局用户组和用户的关联关系	GlobalUserRoleRelationController#add	@Validated({Created.class}) @RequestBody GlobalUserRoleRelationUpdateRequest request
+system-setting	GET	/user/role/relation/global/delete/{id}	系统设置-系统-用户组-用户关联关系-删除全局用户组和用户的关联关系	GlobalUserRoleRelationController#delete	@PathVariable String id
+system-setting	POST	/user/role/relation/global/list	系统设置-系统-用户组-用户关联关系-获取全局用户组对应的用户列表	GlobalUserRoleRelationController#list	@Validated @RequestBody GlobalUserRoleRelationQueryRequest request
+system-setting	GET	/user/role/relation/global/user/option/{roleId}	系统设置-系统-用户组-用户关联关系-获取需要关联的用户选项	GlobalUserRoleRelationController#getSelectOption	@Schema(description = "用户组ID", requiredMode = Schema.RequiredMode.REQUIRED) @PathVariable String roleId, @Schema(description = "查询关键字，根据邮箱和用户名查询", requiredMode = Schema.RequiredMode.REQUIRED) @RequestParam(value = "keyword", required = false) String keyword
+test-plan	POST	/task/center/plan/org/real-time/page	组织-任务中心-测试计划-实时任务列表	TestPlanTaskCenterController#orgList	@Validated @RequestBody TaskCenterPageRequest request
+test-plan	POST	/task/center/plan/org/stop	组织-任务中心-接口用例/场景-停止任务	TestPlanTaskCenterController#orgStop	@Validated @RequestBody TaskCenterBatchRequest request
+test-plan	GET	/task/center/plan/org/stop/{id}	组织-任务中心-接口用例/场景-停止任务	TestPlanTaskCenterController#stopOrgById	@PathVariable String id
+test-plan	POST	/task/center/plan/project/real-time/page	项目-任务中心-测试计划-实时任务列表	TestPlanTaskCenterController#projectList	@Validated @RequestBody TaskCenterPageRequest request
+test-plan	POST	/task/center/plan/project/stop	项目-任务中心-接口用例/场景-停止任务	TestPlanTaskCenterController#projectStop	@Validated @RequestBody TaskCenterBatchRequest request
+test-plan	GET	/task/center/plan/project/stop/{id}	项目-任务中心-接口用例/场景-停止任务	TestPlanTaskCenterController#stopById	@PathVariable String id
+test-plan	POST	/task/center/plan/system/real-time/page	系统-任务中心-测试计划-实时任务列表	TestPlanTaskCenterController#systemList	@Validated @RequestBody TaskCenterPageRequest request
+test-plan	POST	/task/center/plan/system/stop	系统-任务中心-接口用例/场景-停止任务	TestPlanTaskCenterController#systemStop	@Validated @RequestBody TaskCenterBatchRequest request
+test-plan	GET	/task/center/plan/system/stop/{id}	系统-任务中心-接口用例/场景-停止任务	TestPlanTaskCenterController#stopSystemById	@PathVariable String id
+test-plan	POST	/test-plan-execute/batch	测试计划-批量执行	TestPlanExecuteController#startExecute	@Validated @RequestBody TestPlanBatchExecuteRequest request
+test-plan	POST	/test-plan-execute/single	测试计划单独执行	TestPlanExecuteController#startExecute	@Validated @RequestBody TestPlanExecuteRequest request
+test-plan	GET	/test-plan-execute/user-option/{projectId}	执行人下拉选项(空选项)	TestPlanExecuteController#getMemberOption	@PathVariable String projectId, @Schema(description = "查询关键字，根据邮箱和用户名查询") @RequestParam(value = "keyword", required = false) String keyword
+test-plan	POST	/test-plan/add	测试计划-创建测试计划	TestPlanController#add	@Validated @RequestBody TestPlanCreateRequest request
+test-plan	POST	/test-plan/api/case/associate/bug	测试计划-计划详情-接口用例-关联缺陷	TestPlanApiCaseController#associateBug	@Validated @RequestBody TestPlanCaseAssociateBugRequest request
+test-plan	POST	/test-plan/api/case/associate/bug/page	测试计划-计划详情-接口用例-获取待关联缺陷列表	TestPlanApiCaseController#associateBugList	@Validated @RequestBody BugPageProviderRequest request
+test-plan	POST	/test-plan/api/case/batch/add-bug	测试计划-计划详情-接口用例-批量添加缺陷	TestPlanApiCaseController#batchAddBug	@Validated @RequestPart("request") TestPlanApiCaseBatchAddBugRequest request, @RequestPart(value = "files", required = false) List<MultipartFile> files
+test-plan	POST	/test-plan/api/case/batch/associate-bug	测试计划-计划详情-接口用例-批量关联缺陷	TestPlanApiCaseController#batchAssociateBug	@Validated @RequestBody TestPlanApiAssociateBugRequest request
+test-plan	POST	/test-plan/api/case/batch/disassociate	测试计划-计划详情-列表-批量取消关联用例	TestPlanApiCaseController#batchDisassociate	@Validated @RequestBody TestPlanApiCaseBatchRequest request
+test-plan	POST	/test-plan/api/case/batch/move	测试计划-计划详情-接口用例-批量移动	TestPlanApiCaseController#batchMove	@Validated @RequestBody TestPlanApiCaseBatchMoveRequest request
+test-plan	POST	/test-plan/api/case/batch/run	批量执行	TestPlanApiCaseController#batchRun	@Validated @RequestBody TestPlanApiCaseBatchRunRequest request
+test-plan	POST	/test-plan/api/case/batch/update/executor	测试计划-计划详情-接口用例列表-批量更新执行人	TestPlanApiCaseController#batchUpdateExecutor	@Validated @RequestBody TestPlanApiCaseUpdateRequest request
+test-plan	POST	/test-plan/api/case/disassociate	测试计划-计划详情-接口用例列表-取消关联用例	TestPlanApiCaseController#disassociate	@Validated @RequestBody TestPlanDisassociationRequest request
+test-plan	GET	/test-plan/api/case/disassociate/bug/{id}	测试计划-计划详情-接口用例-取消关联缺陷	TestPlanApiCaseController#disassociateBug	@PathVariable String id
+test-plan	POST	/test-plan/api/case/module/count	测试计划-已关联接口用例模块数量	TestPlanApiCaseController#moduleCount	@Validated @RequestBody TestPlanApiCaseModuleRequest request
+test-plan	POST	/test-plan/api/case/page	测试计划-已关联接口用例列表分页查询	TestPlanApiCaseController#page	@Validated @RequestBody TestPlanApiCaseRequest request
+test-plan	GET	/test-plan/api/case/report/get/detail/{reportId}/{stepId}	测试计划-用例列表-执行结果获取-报告详情获取	TestPlanApiCaseController#getDetail	@PathVariable String reportId, @PathVariable String stepId
+test-plan	GET	/test-plan/api/case/report/get/{id}	测试计划-用例列表-执行结果获取	TestPlanApiCaseController#get	@PathVariable String id
+test-plan	GET	/test-plan/api/case/run/{id}	用例执行	TestPlanApiCaseController#run	@PathVariable String id, @Schema(description = "报告ID，传了可以实时获取结果，不传则不支持实时获取") @RequestParam(required = false) String reportId
+test-plan	POST	/test-plan/api/case/sort	测试计划功能用例-功能用例拖拽排序	TestPlanApiCaseController#sortNode	@Validated @RequestBody ResourceSortRequest request
+test-plan	POST	/test-plan/api/case/tree	测试计划-已关联接口用例列表模块树	TestPlanApiCaseController#getTree	@Validated @RequestBody TestPlanApiCaseTreeRequest request
+test-plan	POST	/test-plan/api/scenario/associate/bug	测试计划-计划详情-场景用例-关联缺陷	TestPlanApiScenarioController#associateBug	@Validated @RequestBody TestPlanCaseAssociateBugRequest request
+test-plan	POST	/test-plan/api/scenario/associate/bug/page	测试计划-计划详情-场景用例-获取待关联缺陷列表	TestPlanApiScenarioController#associateBugList	@Validated @RequestBody BugPageProviderRequest request
+test-plan	POST	/test-plan/api/scenario/batch/add-bug	测试计划-计划详情-场景用例-批量添加缺陷	TestPlanApiScenarioController#batchAddBug	@Validated @RequestPart("request") TestPlanScenarioBatchAddBugRequest request, @RequestPart(value = "files", required = false) List<MultipartFile> files
+test-plan	POST	/test-plan/api/scenario/batch/associate-bug	测试计划-计划详情-场景用例-批量关联缺陷	TestPlanApiScenarioController#batchAssociateBug	@Validated @RequestBody TestPlanScenarioBatchAssociateBugRequest request
+test-plan	POST	/test-plan/api/scenario/batch/disassociate	测试计划-计划详情-列表-批量取消关联用例	TestPlanApiScenarioController#batchDisassociate	@Validated @RequestBody BasePlanCaseBatchRequest request
+test-plan	POST	/test-plan/api/scenario/batch/move	测试计划-计划详情-场景用例-批量移动	TestPlanApiScenarioController#batchMove	@Validated @RequestBody BaseBatchMoveRequest request
+test-plan	POST	/test-plan/api/scenario/batch/run	批量执行	TestPlanApiScenarioController#batchRun	@Validated @RequestBody TestPlanApiScenarioBatchRunRequest request
+test-plan	POST	/test-plan/api/scenario/batch/update/executor	测试计划-计划详情-场景用例列表-批量更新执行人	TestPlanApiScenarioController#batchUpdateExecutor	@Validated @RequestBody TestPlanApiScenarioUpdateRequest request
+test-plan	POST	/test-plan/api/scenario/disassociate	测试计划-计划详情-场景用例列表-取消关联用例	TestPlanApiScenarioController#disassociate	@Validated @RequestBody TestPlanDisassociationRequest request
+test-plan	GET	/test-plan/api/scenario/disassociate/bug/{id}	测试计划-计划详情-场景用例-取消关联缺陷	TestPlanApiScenarioController#disassociateBug	@PathVariable String id
+test-plan	POST	/test-plan/api/scenario/module/count	测试计划-已关联场景用例模块数量	TestPlanApiScenarioController#moduleCount	@Validated @RequestBody TestPlanApiScenarioModuleRequest request
+test-plan	POST	/test-plan/api/scenario/page	测试计划-已关联场景用例列表分页查询	TestPlanApiScenarioController#page	@Validated @RequestBody TestPlanApiScenarioRequest request
+test-plan	GET	/test-plan/api/scenario/report/get/detail/{reportId}/{stepId}	测试计划-计划详情-场景用例列表-执行结果详情获取	TestPlanApiScenarioController#getDetail	@PathVariable String reportId, @PathVariable String stepId
+test-plan	GET	/test-plan/api/scenario/report/get/{id}	测试计划-计划详情-场景用例列表-查看执行结果	TestPlanApiScenarioController#get	@PathVariable String id
+test-plan	GET	/test-plan/api/scenario/run/{id}	接口测试-接口场景管理-场景执行	TestPlanApiScenarioController#run	@PathVariable String id, @RequestParam(required = false) String reportId
+test-plan	POST	/test-plan/api/scenario/sort	测试计划-场景用例拖拽排序	TestPlanApiScenarioController#sortNode	@Validated @RequestBody ResourceSortRequest request
+test-plan	POST	/test-plan/api/scenario/tree	测试计划-已关联场景用例列表模块树	TestPlanApiScenarioController#getTree	@Validated @RequestBody TestPlanTreeRequest request
+test-plan	GET	/test-plan/archived/{id}	测试计划-归档	TestPlanController#archived	@NotBlank @PathVariable String id
+test-plan	POST	/test-plan/association/api/case/module/count	测试计划-关联用例弹窗-接口CASE模块数量(项目)	TestPlanAssociateController#moduleCount	@Validated @RequestBody ApiModuleRequest request
+test-plan	POST	/test-plan/association/api/case/page	测试计划-关联用例弹窗-接口CASE列表查询(项目)	TestPlanAssociateController#page	@Validated @RequestBody TestPlanApiCaseRequest request
+test-plan	POST	/test-plan/association/api/page	测试计划-关联用例弹窗-接口列表查询(项目)	TestPlanAssociateController#getApiPage	@Validated @RequestBody TestPlanApiRequest request
+test-plan	POST	/test-plan/association/api/scenario/page	测试计划-关联用例弹窗-接口场景列表查询(项目)	TestPlanAssociateController#getApiScenarioPage	@Validated @RequestBody TestPlanApiScenarioRequest request
+test-plan	POST	/test-plan/association/page	测试计划-关联用例弹窗-功能用例列表查询(项目)	TestPlanAssociateController#getFunctionalCasePage	@Validated @RequestBody FunctionalCasePageRequest request
+test-plan	POST	/test-plan/batch-archived	测试计划-批量归档	TestPlanController#batchArchived	@Validated @RequestBody TestPlanBatchProcessRequest request
+test-plan	POST	/test-plan/batch-copy	测试计划-批量复制测试计划	TestPlanController#batchCopy	@Validated @RequestBody TestPlanBatchRequest request
+test-plan	POST	/test-plan/batch-delete	测试计划-批量删除	TestPlanController#delete	@Validated @RequestBody TestPlanBatchProcessRequest request
+test-plan	POST	/test-plan/batch-edit	测试计划-批量编辑	TestPlanController#batchEdit	@Validated @RequestBody TestPlanBatchEditRequest request
+test-plan	POST	/test-plan/batch-move	测试计划-批量移动测试计划	TestPlanController#batchMove	@Validated @RequestBody TestPlanBatchRequest request
+test-plan	POST	/test-plan/batch-schedule-config	接口测试-接口场景管理-定时任务批量配置	TestPlanController#batchScheduleConfig	@Validated @RequestBody TestPlanScheduleBatchConfigRequest request
+test-plan	POST	/test-plan/bug/page	缺陷列表-分页查询	TestPlanBugController#page	@Validated @RequestBody TestPlanBugPageRequest request
+test-plan	GET	/test-plan/copy/{id}	测试计划-复制测试计划	TestPlanController#copy	@PathVariable String id
+test-plan	GET	/test-plan/delete/{id}	测试计划-删除测试计划	TestPlanController#delete	@NotBlank @PathVariable String id
+test-plan	POST	/test-plan/edit/follower	测试计划-关注/取消关注	TestPlanController#editFollower	@Validated @RequestBody TestPlanFollowerRequest request
+test-plan	POST	/test-plan/functional/case/associate/bug	测试计划-计划详情-功能用例-关联其他用例-关联缺陷	TestPlanFunctionalCaseController#associateBug	@Validated @RequestBody TestPlanCaseAssociateBugRequest request
+test-plan	POST	/test-plan/functional/case/associate/bug/page	测试计划-计划详情-功能用例-获取待关联缺陷列表	TestPlanFunctionalCaseController#associateBugList	@Validated @RequestBody BugPageProviderRequest request
+test-plan	POST	/test-plan/functional/case/batch/add-bug	测试计划-计划详情-功能用例-批量添加缺陷	TestPlanFunctionalCaseController#batchAddBug	@Validated @RequestPart("request") TestPlanCaseBatchAddBugRequest request, @RequestPart(value = "files", required = false) List<MultipartFile> files
+test-plan	POST	/test-plan/functional/case/batch/associate-bug	测试计划-计划详情-功能用例-批量关联缺陷	TestPlanFunctionalCaseController#batchAssociateBug	@Validated @RequestBody TestPlanCaseBatchAssociateBugRequest request
+test-plan	POST	/test-plan/functional/case/batch/disassociate	测试计划-计划详情-列表-批量取消关联用例	TestPlanFunctionalCaseController#batchDisassociate	@Validated @RequestBody BasePlanCaseBatchRequest request
+test-plan	POST	/test-plan/functional/case/batch/move	测试计划-计划详情-功能用例-批量移动	TestPlanFunctionalCaseController#batchMove	@Validated @RequestBody BaseBatchMoveRequest request
+test-plan	POST	/test-plan/functional/case/batch/run	测试计划-计划详情-功能用例-批量执行	TestPlanFunctionalCaseController#batchRun	@Validated @RequestBody TestPlanCaseBatchRunRequest request
+test-plan	POST	/test-plan/functional/case/batch/update/executor	测试计划-计划详情-功能用例-批量更新执行人	TestPlanFunctionalCaseController#batchUpdateExecutor	@Validated @RequestBody TestPlanCaseUpdateRequest request
+test-plan	GET	/test-plan/functional/case/detail/{id}	测试计划-计划详情-功能用例-获取用例详情	TestPlanFunctionalCaseController#getFunctionalCaseDetail	@PathVariable String id
+test-plan	POST	/test-plan/functional/case/disassociate	测试计划-计划详情-列表-取消关联用例	TestPlanFunctionalCaseController#disassociate	@Validated @RequestBody TestPlanDisassociationRequest request
+test-plan	GET	/test-plan/functional/case/disassociate/bug/{id}	用例管理-功能用例-关联其他用例-取消关联缺陷	TestPlanFunctionalCaseController#disassociateBug	@PathVariable String id
+test-plan	POST	/test-plan/functional/case/exec/history	测试计划-计划详情-功能用例-执行历史	TestPlanFunctionalCaseController#executeHistory	@Validated @RequestBody TestPlanCaseExecHistoryRequest request
+test-plan	POST	/test-plan/functional/case/has/associate/bug/page	测试计划-计划详情-功能用例-获取已关联的缺陷列表	TestPlanFunctionalCaseController#getAssociateBugList	@Validated @RequestBody AssociateBugPageRequest request
+test-plan	POST	/test-plan/functional/case/minder/batch/add-bug	测试计划-功能用例-脑图-批量添加缺陷	TestPlanFunctionalCaseMinderController#minderBatchAddBug	@Validated @RequestPart("request") TestPlanCaseBatchAddBugRequest request, @RequestPart(value = "files", required = false) List<MultipartFile> files
+test-plan	POST	/test-plan/functional/case/minder/batch/associate-bug	测试计划-计划详情-功能用例-脑图-批量关联缺陷	TestPlanFunctionalCaseMinderController#batchAssociateBug	@Validated @RequestBody TestPlanCaseBatchAssociateBugRequest request
+test-plan	POST	/test-plan/functional/case/module/count	测试计划-已关联功能用例模块数量	TestPlanFunctionalCaseController#moduleCount	@Validated @RequestBody TestPlanCaseModuleRequest request
+test-plan	POST	/test-plan/functional/case/page	测试计划-已关联功能用例分页查询	TestPlanFunctionalCaseController#page	@Validated @RequestBody TestPlanCaseRequest request
+test-plan	POST	/test-plan/functional/case/run	测试计划-计划详情-功能用例-执行	TestPlanFunctionalCaseController#run	@Validated @RequestBody TestPlanCaseRunRequest request
+test-plan	POST	/test-plan/functional/case/sort	测试计划功能用例-功能用例拖拽排序	TestPlanFunctionalCaseController#sortNode	@Validated @RequestBody ResourceSortRequest request
+test-plan	POST	/test-plan/functional/case/tree	测试计划-已关联功能用例列表模块树	TestPlanFunctionalCaseController#getTree	@Validated @RequestBody TestPlanTreeRequest request
+test-plan	GET	/test-plan/functional/case/user-option/{projectId}	测试计划-计划详情-功能用例-获取用户列表	TestPlanFunctionalCaseController#getReviewUserList	@PathVariable String projectId, @Schema(description = "查询关键字，根据邮箱和用户名查询") @RequestParam(value = "keyword", required = false) String keyword
+test-plan	GET	/test-plan/group-list/{projectId}	测试计划-测试计划组查询	TestPlanController#groupList	@PathVariable String projectId
+test-plan	POST	/test-plan/his/page	测试计划-执行历史-列表分页查询	TestPlanController#pageHis	@Validated @RequestBody TestPlanExecuteHisPageRequest request
+test-plan	GET	/test-plan/list-in-group/{groupId}	测试计划-表格分页查询	TestPlanController#listInGroup	@NotBlank @PathVariable String groupId
+test-plan	POST	/test-plan/mind/data/edit	测试规划脑图列表	TestPlanCollectionMinderController#editMindTestPlanCase	@Validated @RequestBody TestPlanCollectionMinderEditRequest request
+test-plan	GET	/test-plan/mind/data/{planId}	测试规划脑图列表	TestPlanCollectionMinderController#getMindTestPlanCase	@PathVariable String planId
+test-plan	POST	/test-plan/module/add	测试计划管理-模块树-添加模块	TestPlanModuleController#add	@RequestBody @Validated TestPlanModuleCreateRequest request
+test-plan	POST	/test-plan/module/count	测试计划-模块统计	TestPlanController#moduleCount	@Validated @RequestBody TestPlanTableRequest request
+test-plan	GET	/test-plan/module/delete/{deleteId}	测试计划管理-模块树-删除模块	TestPlanModuleController#deleteNode	@PathVariable String deleteId
+test-plan	POST	/test-plan/module/move	测试计划管理-模块树-移动模块	TestPlanModuleController#moveNode	@Validated @RequestBody NodeMoveRequest request
+test-plan	GET	/test-plan/module/tree/{projectId}	测试计划管理-模块树-查找模块	TestPlanModuleController#getTree	@PathVariable String projectId
+test-plan	POST	/test-plan/module/update	测试计划管理-模块树-修改模块	TestPlanModuleController#list	@RequestBody @Validated TestPlanModuleUpdateRequest request
+test-plan	POST	/test-plan/page	测试计划-表格分页查询	TestPlanController#page	@Validated @RequestBody TestPlanTableRequest request
+test-plan	POST	/test-plan/rage	测试计划-测试计划统计	TestPlanController#rage	@Validated @RequestBody TestPlanCoverageRequest request
+test-plan	POST	/test-plan/report/auto-gen	测试计划-详情-自动生成报告	TestPlanReportController#genReportByAuto	@Validated @RequestBody TestPlanReportGenRequest request
+test-plan	POST	/test-plan/report/batch-delete	测试计划-报告-批量删除	TestPlanReportController#batchDelete	@Validated @RequestBody TestPlanReportBatchRequest request
+test-plan	POST	/test-plan/report/batch-export	测试计划-报告-批量导出日志	TestPlanReportController#batchExportLog	@Validated @RequestBody TestPlanReportBatchRequest request
+test-plan	POST	/test-plan/report/batch-param	测试计划-报告-获取批量参数	TestPlanReportController#getBatchParam	@Validated @RequestBody TestPlanReportBatchRequest request
+test-plan	GET	/test-plan/report/delete/{id}	测试计划-报告-删除	TestPlanReportController#delete	@PathVariable String id
+test-plan	POST	/test-plan/report/detail/api/case/page	测试计划-报告-详情-接口用例分页查询	TestPlanReportController#pageApiCase	@Validated @RequestBody TestPlanReportDetailPageRequest request
+test-plan	POST	/test-plan/report/detail/bug/page	测试计划-报告-详情-缺陷分页查询	TestPlanReportController#pageBug	@Validated @RequestBody TestPlanReportDetailPageRequest request
+test-plan	POST	/test-plan/report/detail/edit	测试计划-报告-详情-富文本组件内容更新	TestPlanReportController#edit	@Validated @RequestBody TestPlanReportDetailEditRequest request
+test-plan	POST	/test-plan/report/detail/functional/case/page	测试计划-报告-详情-功能用例分页查询	TestPlanReportController#pageFunctionalCase	@Validated @RequestBody TestPlanReportDetailPageRequest request
+test-plan	GET	/test-plan/report/detail/functional/case/step/{reportId}	测试计划-报告-详情-功能用例-执行步骤结果	TestPlanReportController#getFunctionalExecuteResult	@PathVariable String reportId
+test-plan	POST	/test-plan/report/detail/plan/report/page	测试计划-报告-集合报告详情	TestPlanReportController#planReportPage	@Validated @RequestBody TestPlanReportDetailPageRequest request
+test-plan	POST	/test-plan/report/detail/scenario/case/page	测试计划-报告-详情-场景用例分页查询	TestPlanReportController#pageScenarioCase	@Validated @RequestBody TestPlanReportDetailPageRequest request
+test-plan	POST	/test-plan/report/detail/{type}/collection/page	测试计划-报告-详情-测试集分页查询(不同用例类型)	TestPlanReportController#collectionPage	@PathVariable String type, @Validated @RequestBody TestPlanReportDetailPageRequest request
+test-plan	POST	/test-plan/report/export/{reportId}	测试计划-报告-导出日志	TestPlanReportController#exportLog	@PathVariable String reportId
+test-plan	GET	/test-plan/report/get-layout/{reportId}	测试计划-报告-组件布局	TestPlanReportController#getLayout	@PathVariable String reportId
+test-plan	GET	/test-plan/report/get-result/{taskId}	测试计划|组-任务-执行结果	TestPlanReportController#getTaskResult	@PathVariable String taskId
+test-plan	GET	/test-plan/report/get-task/{taskId}	测试计划|组-执行历史-执行结果	TestPlanReportController#getTaskDetail	@PathVariable String taskId
+test-plan	GET	/test-plan/report/get/{reportId}	测试计划-报告-详情	TestPlanReportController#get	@PathVariable String reportId
+test-plan	POST	/test-plan/report/manual-gen	测试计划-详情-手动生成报告	TestPlanReportController#genReportByManual	@Validated @RequestBody TestPlanReportManualRequest request
+test-plan	POST	/test-plan/report/page	测试计划-报告-表格分页查询	TestPlanReportController#page	@Validated @RequestBody TestPlanReportPageRequest request
+test-plan	GET	/test-plan/report/preview/md/{projectId}/{fileId}/{compressed}	缺陷管理-富文本缩略图-预览	TestPlanReportController#previewMd	@PathVariable String projectId, @PathVariable String fileId, @PathVariable("compressed") boolean compressed
+test-plan	POST	/test-plan/report/rename/{id}	测试计划-报告-重命名	TestPlanReportController#rename	@PathVariable String id, @RequestBody Object name
+test-plan	GET	/test-plan/report/share/detail/api-report/get/{shareId}/{reportId}/{stepId}	测试计划-接口用例-查看报告详情	TestPlanReportShareController#getReportContent	@PathVariable String shareId, @PathVariable String reportId, @PathVariable String stepId
+test-plan	GET	/test-plan/report/share/detail/api-report/{shareId}/{reportId}	测试计划-接口用例-查看报告	TestPlanReportShareController#getApiReport	@PathVariable String shareId, @PathVariable String reportId
+test-plan	POST	/test-plan/report/share/detail/api/case/page	测试计划-报告-详情-接口用例分页查询	TestPlanReportShareController#pageApiCase	@Validated @RequestBody TestPlanShareReportDetailRequest request
+test-plan	POST	/test-plan/report/share/detail/bug/page	测试计划-报告-详情-缺陷分页查询	TestPlanReportShareController#pageBug	@Validated @RequestBody TestPlanShareReportDetailRequest request
+test-plan	POST	/test-plan/report/share/detail/functional/case/page	测试计划-报告-详情-功能用例分页查询	TestPlanReportShareController#pageFunctionalCase	@Validated @RequestBody TestPlanShareReportDetailRequest request
+test-plan	GET	/test-plan/report/share/detail/functional/case/step/{shareId}/{reportId}	测试计划-报告-详情-功能用例-执行步骤结果	TestPlanReportShareController#getFunctionalExecuteResult	@PathVariable String shareId, @PathVariable String reportId
+test-plan	POST	/test-plan/report/share/detail/plan/report/page	测试计划-报告-集合报告详情	TestPlanReportShareController#planReportPage	@Validated @RequestBody TestPlanShareReportDetailRequest request
+test-plan	GET	/test-plan/report/share/detail/scenario-report/get/{shareId}/{reportId}/{stepId}	测试计划-接口场景-查看报告详情	TestPlanReportShareController#selectReportContent	@PathVariable String shareId, @PathVariable String reportId, @PathVariable String stepId
+test-plan	GET	/test-plan/report/share/detail/scenario-report/{shareId}/{reportId}	测试计划-接口场景-查看报告	TestPlanReportShareController#getScenarioReport	@PathVariable String shareId, @PathVariable String reportId
+test-plan	POST	/test-plan/report/share/detail/scenario/case/page	测试计划-报告-详情-场景用例分页查询	TestPlanReportShareController#pageScenarioCase	@Validated @RequestBody TestPlanShareReportDetailRequest request
+test-plan	POST	/test-plan/report/share/detail/{type}/collection/page	测试计划-报告-详情-测试集分页查询(不同用例类型)	TestPlanReportShareController#collectionPage	@PathVariable String type, @Validated @RequestBody TestPlanShareReportDetailRequest request
+test-plan	POST	/test-plan/report/share/gen	测试计划-报告-分享	TestPlanReportShareController#genReportShareInfo	@RequestBody TestPlanReportShareRequest request
+test-plan	GET	/test-plan/report/share/get-layout/{shareId}/{reportId}	测试计划-报告-组件布局	TestPlanReportShareController#getLayout	@PathVariable String shareId, @PathVariable String reportId
+test-plan	GET	/test-plan/report/share/get-share-time/{id}	测试计划-报告-获取分享链接的有效时间	TestPlanReportShareController#getShareTime	@PathVariable String id
+test-plan	GET	/test-plan/report/share/get/detail/{shareId}/{reportId}	测试计划-报告分享-详情查看	TestPlanReportShareController#getDetail	@PathVariable String shareId, @PathVariable String reportId
+test-plan	GET	/test-plan/report/share/get/{id}	测试计划-报告-获取分享链接	TestPlanReportShareController#get	@PathVariable String id
+test-plan	POST	/test-plan/report/upload/md/file	测试计划-报告-详情-上传富文本(图片)	TestPlanReportController#upload	@RequestParam("file") MultipartFile file
+test-plan	POST	/test-plan/schedule-config	接口测试-接口场景管理-定时任务配置	TestPlanController#scheduleConfig	@Validated @RequestBody BaseScheduleConfigRequest request
+test-plan	GET	/test-plan/schedule-config-delete/{testPlanId}	接口测试-接口场景管理-删除定时任务配置	TestPlanController#deleteScheduleConfig	@PathVariable String testPlanId
+test-plan	POST	/test-plan/sort	测试计划移动（测试计划拖进、拖出到测试计划组、测试计划在测试计划组内的排序	TestPlanController#sortTestPlan	@Validated @RequestBody PosRequest request
+test-plan	POST	/test-plan/statistics	测试计划-获取计划详情统计{通过率, 执行进度}	TestPlanController#selectTestPlanMetricById	@RequestBody List<String> ids
+test-plan	GET	/test-plan/test-plan-list/{projectId}	测试计划-测试计划组查询	TestPlanController#testPlanList	@PathVariable String projectId
+test-plan	POST	/test-plan/update	测试计划-更新测试计划	TestPlanController#add	@Validated @RequestBody TestPlanUpdateRequest request
+test-plan	GET	/test-plan/{id}	测试计划-抽屉详情(单个测试计划获取详情用于编辑)	TestPlanController#detail	@NotBlank @PathVariable String id

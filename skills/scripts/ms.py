@@ -311,6 +311,9 @@ def main():
         if len(sys.argv) < 4:
             die('create 需要 JSON body')
         body = normalize_payload(resource, sys.argv[3])
+        if resource == 'functional-case':
+            from ms_batch import write_functional_cases
+            sys.exit(write_functional_cases(body, single=True))
         do_request('POST', PATHS[resource]['create'], body)
     else:
         die(f'不支持的 action: {action}')

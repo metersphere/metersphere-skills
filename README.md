@@ -4,6 +4,7 @@
 
 本项目将 **MeterSphere REST API** 与本地脚本能力整合为一套可复用的 Skills，使 Agent 能够以更稳定、更可控的方式完成以下工作：
 
+- 离线检索 v3.x 各模块接口的 HTTP 方法、路径和请求类型
 - 查询组织、项目、模块、模板、功能用例、接口定义、接口用例
 - 根据需求生成并写入 **功能用例**
 - 根据 Swagger / OpenAPI 生成并写入 **接口定义 + 接口用例**
@@ -111,6 +112,7 @@ metersphere-skills/
 │   ├── SKILL.md
 │   ├── skill-metadata.json
 │   ├── references/
+│   │   ├── api-routes.tsv
 │   │   ├── ai-api-bundle-prompt.md
 │   │   ├── ai-functional-case-prompt.md
 │   │   ├── ai-module-api-case-prompt.md
@@ -118,6 +120,7 @@ metersphere-skills/
 │   │   ├── ai-v2-functional-case-prompt.md
 │   │   └── ms-api.md
 │   └── scripts/
+│       ├── ms_routes.py
 │       ├── ms.py
 │       ├── ms.sh
 │       ├── ms_batch.py
@@ -161,7 +164,7 @@ metersphere-skills/
 - `skills/scripts/ms_review_summary.py`：用例评审汇总脚本
 - `skills/scripts/ms_case_report.py`：单用例结构化报告
 - `skills/scripts/ms_case_report_md.py`：单用例 Markdown 报告
-- `skills/scripts/v2/`：MeterSphere v2 分支兼容脚本（ms.sh / ms_generate.py / ms_chat_log.py / ms_case_report.py / ms_review_summary.py / ms_case_report_md.py，或设 `METERSPHERE_VERSION=v2`）
+- `skills/scripts/v2/`：MeterSphere v2 分支兼容脚本（ms.sh / ms_generate.py / ms_chat_log.py / ms_case_report.py / ms_review_summary.py / ms_case_report_md.py）
 
 ---
 
@@ -232,11 +235,25 @@ cd ~/.openclaw/workspace/skills/metersphere
 
 ---
 
-以下所有命令均假设已进入技能目录。首次使用前请先复制模板并填写环境变量（见 §6）。
+以下命令从技能目录运行。联网操作所需的环境变量见 §6。
 
-> **MeterSphere v2 用户**：使用 `./scripts/v2/ms.sh`（或设 `METERSPHERE_VERSION=v2` 强制指定）。v2 无组织概念，用工作空间（workspace）。
+> **MeterSphere v2 用户**：使用 `./scripts/v2/ms.sh`。v2 无组织概念，用工作空间（workspace）。
 
 ## 8. 常用命令
+
+### 离线查 v3 API
+
+从技能目录运行，无需实例、密钥或源码。无参数时列出模块和接口数。用中文关键词或路径搜索，默认最多显示 8 条。加 `--detail` 查看 Controller 方法、请求类型和参数注解。
+
+```bash
+./scripts/ms.sh routes
+./scripts/ms.sh routes --module bug-management 缺陷 分页
+./scripts/ms.sh routes --detail /test-plan/report/get
+```
+
+索引来自 MeterSphere 社区版 v3.x 源码快照 `3f415a70ce` 的 Spring MVC 控制器，包含 7 个业务模块和 app 入口。每个结果对应一条方法和路径。线上可用性由部署版本、启用的模块和账户权限决定。分页请求示例见 [API 参考](skills/references/ms-api.md)。
+
+维护者可在技能仓库根目录执行 `python3 tools/build_api_routes.py /path/to/metersphere`，从更新后的 v3 源码重建随包索引，并同步上面的快照版本。
 
 ### 8.1 基础查询
 
@@ -548,7 +565,7 @@ cd ~/.openclaw/workspace/skills/metersphere
 
 ## 13. 已知问题与踩坑（现场实测证实）
 
-> 适用于 `api import-generate` / `api import-create`（v2）。详细说明见 `skills/references/ms-api.md` §10。
+> 适用于 `api import-generate` / `api import-create`（v2）。详细说明见 [API 参考](skills/references/ms-api.md)。
 
 ```bash
 ./scripts/v2/ms.sh api import-generate <projectId> ./openapi.json [moduleId]

@@ -2,6 +2,10 @@
 set -euo pipefail
 
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+if [[ "${1:-}" == "routes" ]]; then
+  shift
+  exec python3 "$SCRIPT_DIR/ms_routes.py" "$@"
+fi
 SKILL_DIR="$(dirname "$SCRIPT_DIR")"
 ENV_FILE="${SKILL_DIR}/.env"
 
@@ -216,6 +220,7 @@ usage() {
 ms — MeterSphere CLI
 
 用法:
+  ms routes [关键词 ...] [--module 模块] [--limit N] [--detail]
   ms <resource> <action> [args...]
   ms raw <METHOD> <PATH> [JSON]
   ms functional-case generate <projectId> <moduleId> <templateId> <requirement-file>
@@ -280,7 +285,8 @@ ms — MeterSphere CLI
   ms api import-generate 100001100001 root ./openapi.json
   ms api batch-create ./api-bundle.json
   ms api import-create 100001100001 root ./openapi.json
-  ms raw GET /api/project/list
+  ms routes --module test-plan 报告
+  ms raw GET /project/list/options/100001
 EOF
 }
 
@@ -392,7 +398,11 @@ case "$action" in
     body="${1:-}"
     [[ -n "$body" ]] || die "create 需要 JSON body"
     body="$(normalize_json_with_defaults "$resource" "$body")"
-    request POST "$create_path" "$body"
+    if [[ "$resource" == "functional-case" ]]; then
+      printf '%s' "$body" | python3 "$SCRIPT_DIR/ms_batch.py" functional-case -
+    else
+      request POST "$create_path" "$body"
+    fi
     ;;
   generate)
     [[ "$resource" == "functional-case" ]] || die "generate 目前仅支持 functional-case"
@@ -415,10 +425,8 @@ case "$action" in
     [[ "$resource" == "functional-case" ]] || die "generate-create 目前仅支持 functional-case"
     project_id="${1:-}"; module_id="${2:-}"; template_id="${3:-}"; requirement_file="${4:-}"
     [[ -n "$project_id" && -n "$module_id" && -n "$template_id" && -n "$requirement_file" ]] || die "用法: ms functional-case generate-create <projectId> <moduleId> <templateId> <requirement-file>"
-    tmp_json="$(mktemp)"
-    python3 "$SCRIPT_DIR/ms_generate.py" functional-cases "$project_id" "$module_id" "$template_id" "$requirement_file" > "$tmp_json"
-    python3 "$SCRIPT_DIR/ms_batch.py" functional-cases "$tmp_json"
-    rm -f "$tmp_json"
+    python3 "$SCRIPT_DIR/ms_generate.py" functional-cases "$project_id" "$module_id" "$template_id" "$requirement_file" |
+      python3 "$SCRIPT_DIR/ms_batch.py" functional-cases -
     ;;
   import-generate)
     [[ "$resource" == "api" ]] || die "import-generate 目前仅支持 api"
